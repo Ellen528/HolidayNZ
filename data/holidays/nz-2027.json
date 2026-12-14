@@ -1,0 +1,268 @@
+{
+  "country": "nz",
+  "year": 2027,
+  "pulledAt": "2026-12-14T01:17:36.875Z",
+  "checkedAt": "2026-12-14T01:27:05.010Z",
+  "sources": [
+    "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates",
+    "https://www.education.govt.nz/school-terms-and-holidays-dates"
+  ],
+  "sections": {
+    "public": {
+      "status": "official",
+      "sources": [
+        "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates"
+      ]
+    },
+    "school": {
+      "status": "official",
+      "sources": [
+        "https://www.education.govt.nz/school-terms-and-holidays-dates"
+      ]
+    }
+  },
+  "holidays": [
+    {
+      "id": "nz-new-year-s-day-2027-01-01",
+      "name": "New Year's Day",
+      "date": "2027-01-01",
+      "type": "public",
+      "description": "The first day of the new calendar year."
+    },
+    {
+      "id": "nz-day-after-new-year-s-day-2027-01-04",
+      "name": "Day after New Year's Day",
+      "date": "2027-01-04",
+      "type": "public",
+      "originalDate": "2027-01-02",
+      "description": "An additional rest day to extend the New Year celebration, unique to New Zealand."
+    },
+    {
+      "id": "nz-waitangi-day-2027-02-08",
+      "name": "Waitangi Day",
+      "date": "2027-02-08",
+      "type": "public",
+      "originalDate": "2027-02-06",
+      "description": "New Zealand's national day, commemorating the signing of Te Tiriti o Waitangi (the Treaty of Waitangi) on 6 February 1840 between the British Crown and over 500 Māori rangatira (chiefs)."
+    },
+    {
+      "id": "nz-good-friday-2027-03-26",
+      "name": "Good Friday",
+      "date": "2027-03-26",
+      "type": "public",
+      "description": "Christian observance commemorating the crucifixion of Jesus Christ. New Zealand law prohibits most trading on this day."
+    },
+    {
+      "id": "nz-easter-monday-2027-03-29",
+      "name": "Easter Monday",
+      "date": "2027-03-29",
+      "type": "public",
+      "description": "Celebrates the resurrection of Jesus Christ, observed the day after Easter Sunday."
+    },
+    {
+      "id": "nz-anzac-day-2027-04-26",
+      "name": "ANZAC Day",
+      "date": "2027-04-26",
+      "type": "public",
+      "originalDate": "2027-04-25",
+      "description": "National day of remembrance for Australians and New Zealanders who served and died in wars. The name commemorates the Australian and New Zealand Army Corps (ANZAC) who landed at Gallipoli on 25 April 1915."
+    },
+    {
+      "id": "nz-king-s-birthday-2027-06-07",
+      "name": "King's Birthday",
+      "date": "2027-06-07",
+      "type": "public",
+      "description": "Celebrates the official birthday of the reigning monarch, King Charles III. The observed date in New Zealand is the first Monday in June."
+    },
+    {
+      "id": "nz-matariki-2027-06-25",
+      "name": "Matariki",
+      "date": "2027-06-25",
+      "type": "public",
+      "description": "Māori New Year, marked by the first rise of the Matariki star cluster (Pleiades/Kāhui o Matariki). A time of remembrance for those who have passed, gratitude for the present, and celebration for the future. New Zealand was the first country in the world to make Matariki a public holiday (from 2022). The exact date is set annually by Order in Council."
+    },
+    {
+      "id": "nz-labour-day-2027-10-25",
+      "name": "Labour Day",
+      "date": "2027-10-25",
+      "type": "public",
+      "description": "Celebrates the campaign for an eight-hour working day. The movement was pioneered in New Zealand in 1840, making it one of the world's first countries to legislate the 8-hour work day."
+    },
+    {
+      "id": "nz-christmas-day-2027-12-27",
+      "name": "Christmas Day",
+      "date": "2027-12-27",
+      "type": "public",
+      "originalDate": "2027-12-25",
+      "description": "Christian celebration of the birth of Jesus Christ. One of New Zealand's most widely observed public holidays, traditionally a time for family gatherings."
+    },
+    {
+      "id": "nz-boxing-day-2027-12-28",
+      "name": "Boxing Day",
+      "date": "2027-12-28",
+      "type": "public",
+      "originalDate": "2027-12-26",
+      "description": "The day after Christmas, with origins in the tradition of giving gifts to tradespeople and the less fortunate. Now a popular day for outdoor activities, sport, and summer shopping."
+    },
+    {
+      "id": "nz-auckland-anniversary-2027-02-01",
+      "name": "Auckland Anniversary",
+      "date": "2027-02-01",
+      "type": "regional",
+      "originalDate": "2027-01-29",
+      "regionIds": [
+        "auckland",
+        "northland"
+      ],
+      "description": "Marks the founding of Auckland on 29 January 1840 by Governor William Hobson, who declared it the capital of New Zealand. Northland observes the same day. Waikato, Bay of Plenty, and Gisborne have no official provincial anniversary day under the Holidays Act."
+    },
+    {
+      "id": "nz-taranaki-anniversary-2027-03-08",
+      "name": "Taranaki Anniversary",
+      "date": "2027-03-08",
+      "type": "regional",
+      "regionIds": [
+        "taranaki"
+      ],
+      "description": "Celebrates the establishment of Taranaki Province in 1858. It is observed on the second Monday in March — the only provincial anniversary to use this formula rather than a nearest-Monday rule."
+    },
+    {
+      "id": "nz-hawke-s-bay-anniversary-2027-10-22",
+      "name": "Hawke's Bay Anniversary",
+      "date": "2027-10-22",
+      "type": "regional",
+      "regionIds": [
+        "hawkes_bay"
+      ],
+      "description": "Celebrates the anniversary of Hawke's Bay Province, established in 1858. Observed on the Friday before Labour Day, it creates a four-day long weekend in autumn."
+    },
+    {
+      "id": "nz-wellington-anniversary-2027-01-25",
+      "name": "Wellington Anniversary",
+      "date": "2027-01-25",
+      "type": "regional",
+      "originalDate": "2027-01-22",
+      "regionIds": [
+        "wellington",
+        "manawatu"
+      ],
+      "description": "Celebrates the anniversary of Wellington Province, founded on 22 January 1840 when the New Zealand Company's first settlers arrived at Port Nicholson (Te Whanganui-a-Tara)."
+    },
+    {
+      "id": "nz-marlborough-anniversary-2027-11-01",
+      "name": "Marlborough Anniversary",
+      "date": "2027-11-01",
+      "type": "regional",
+      "regionIds": [
+        "marlborough"
+      ],
+      "description": "Celebrates the anniversary of Marlborough Province, which was separated from Nelson Province on 1 November 1859. Marlborough is renowned for its Sauvignon Blanc vineyards and the Marlborough Sounds."
+    },
+    {
+      "id": "nz-nelson-anniversary-2027-02-01",
+      "name": "Nelson Anniversary",
+      "date": "2027-02-01",
+      "type": "regional",
+      "regionIds": [
+        "nelson",
+        "tasman"
+      ],
+      "description": "Celebrates the anniversary of Nelson Province, established on 1 February 1842 when New Zealand Company settlers arrived at Wakatu (Nelson). Tasman district observes the same day."
+    },
+    {
+      "id": "nz-canterbury-anniversary-2027-11-12",
+      "name": "Canterbury Anniversary",
+      "date": "2027-11-12",
+      "type": "regional",
+      "regionIds": [
+        "canterbury"
+      ],
+      "description": "Canterbury's provincial anniversary is tied to the Canterbury A&P Show (Canterbury Agricultural & Pastoral Association Show), the Southern Hemisphere's largest agricultural show held in Christchurch. It falls on the 2nd Friday after the first Tuesday in November."
+    },
+    {
+      "id": "nz-south-canterbury-anniversary-2027-09-27",
+      "name": "South Canterbury Anniversary",
+      "date": "2027-09-27",
+      "type": "regional",
+      "regionIds": [
+        "canterbury"
+      ],
+      "description": "Date from employment.govt.nz."
+    },
+    {
+      "id": "nz-west-coast-anniversary-2027-11-29",
+      "name": "West Coast Anniversary",
+      "date": "2027-11-29",
+      "type": "regional",
+      "originalDate": "2027-12-01",
+      "regionIds": [
+        "west_coast"
+      ],
+      "description": "Celebrates the anniversary of Westland Province, which was separated from Canterbury Province in December 1873. The West Coast is known for its wild landscapes, glaciers, and gold-mining history."
+    },
+    {
+      "id": "nz-otago-anniversary-2027-03-22",
+      "name": "Otago Anniversary",
+      "date": "2027-03-22",
+      "type": "regional",
+      "originalDate": "2027-03-23",
+      "regionIds": [
+        "otago"
+      ],
+      "description": "Celebrates the arrival of the first Scottish settlers at Otago Harbour on 23 March 1848, who founded Dunedin (Ōtepoti). The Free Church of Scotland settlers shaped Otago's strong Presbyterian heritage."
+    },
+    {
+      "id": "nz-southland-anniversary-2027-03-30",
+      "name": "Southland Anniversary",
+      "date": "2027-03-30",
+      "type": "regional",
+      "regionIds": [
+        "southland"
+      ],
+      "description": "Celebrates the anniversary of Southland Province (established 1861, though it was absorbed into Otago in 1870). Southland is unique in observing its anniversary on Easter Tuesday, extending the Easter long weekend to five days."
+    },
+    {
+      "id": "nz-chatham-islands-anniversary-2027-11-29",
+      "name": "Chatham Islands Anniversary",
+      "date": "2027-11-29",
+      "type": "regional",
+      "originalDate": "2027-11-30",
+      "regionIds": [
+        "chatham"
+      ],
+      "description": "Date from employment.govt.nz."
+    },
+    {
+      "id": "school-t1-2027",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2027-04-10",
+      "rangeEnd": "2027-04-26",
+      "type": "school",
+      "description": "School holidays after Term 1, from the Ministry of Education term dates."
+    },
+    {
+      "id": "school-t2-2027",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2027-07-03",
+      "rangeEnd": "2027-07-18",
+      "type": "school",
+      "description": "School holidays after Term 2, from the Ministry of Education term dates."
+    },
+    {
+      "id": "school-t3-2027",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2027-09-25",
+      "rangeEnd": "2027-10-10",
+      "type": "school",
+      "description": "School holidays after Term 3, from the Ministry of Education term dates."
+    },
+    {
+      "id": "school-t4-2027",
+      "name": "School Holidays — Summer Break",
+      "date": "2027-12-18",
+      "rangeEnd": "2027-12-31",
+      "type": "school",
+      "description": "Summer school holidays start no later than this date and run 5–6 weeks into the next year (each school sets its own closing day). Source: Ministry of Education."
+    }
+  ]
+}

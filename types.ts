@@ -49,6 +49,9 @@ export interface Holiday {
   regionIds?: RegionId[]; // NZ regions
   stateIds?: StateId[];   // AU states
   description?: string;
+  estimated?: boolean;    // Date from the app's rules, not confirmed by an official page
+  statesEstimated?: boolean; // Date official, but which states observe it comes from rules
+  verified?: boolean;     // Formula-only: date hand-checked against an official page
 }
 
 export interface CalendarDay {

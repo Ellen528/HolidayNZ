@@ -7,7 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "verify:au": "tsx scripts/verify-au-holidays.ts"
+    "verify:au": "tsx scripts/verify-au-holidays.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "update:holidays": "tsx scripts/update-holidays.ts",
+    "update:holidays:dry": "tsx scripts/update-holidays.ts --dry-run",
+    "update:remote": "gh workflow run update-holidays.yml -f country=all -f year=auto",
+    "audit:holidays": "tsx scripts/audit-holidays.ts"
   },
   "dependencies": {
     "@google/genai": "^1.30.0",

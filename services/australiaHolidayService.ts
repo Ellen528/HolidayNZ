@@ -56,7 +56,7 @@ export const STATE_NAMES: Record<StateId, string> = {
 
 export const getStateName = (id: StateId): string => STATE_NAMES[id] ?? id.toUpperCase();
 
-// ─── Exact 2026 school holiday dates (source: worldstrides.com.au / state depts) ─
+// ─── Hand-entered 2026 school holiday dates (fallback only; not checked against the state pages) ─
 
 interface StateTerm { t1s: string; t1e: string; t2s: string; t2e: string; t3s: string; t3e: string; t4s: string; t4e: string; }
 
@@ -284,7 +284,7 @@ export const getAustraliaHolidaysForYear = (year: number): Holiday[] => {
     allStates.forEach(state => {
       const t = AU_SCHOOL_2026[state];
       const sName = getStateName(state);
-      const note = `Exact dates sourced from the ${sName} education department for 2026.`;
+      const note = `Hand-entered 2026 dates; check the ${sName} education department for confirmed dates.`;
       holidays.push({ id: `au-t1-${state}-2026`, name: 'School Holidays — Term 1 Break', date: new Date(t.t1s), rangeEnd: new Date(t.t1e), type: HolidayType.School, stateIds: [state], description: `${sName} end-of-Term 1 school holidays. ${note}` });
       holidays.push({ id: `au-t2-${state}-2026`, name: 'School Holidays — Term 2 Break', date: new Date(t.t2s), rangeEnd: new Date(t.t2e), type: HolidayType.School, stateIds: [state], description: `${sName} mid-year school holidays. ${note}` });
       holidays.push({ id: `au-t3-${state}-2026`, name: 'School Holidays — Term 3 Break', date: new Date(t.t3s), rangeEnd: new Date(t.t3e), type: HolidayType.School, stateIds: [state], description: `${sName} end-of-Term 3 school holidays. ${note}` });

@@ -1,0 +1,164 @@
+name: Update holiday data
+
+# Run it by hand: Actions tab → "Update holiday data" → Run workflow.
+# Or from a terminal: gh workflow run update-holidays.yml -f country=all -f year=auto
+
+on:
+  schedule:
+    # 09:00 UTC on the 1st of every month. Next-year dates are often published late in the year.
+    - cron: '0 9 1 * *'
+  workflow_dispatch:
+    inputs:
+      country:
+        description: Which country to update
+        type: choice
+        options: [all, nz, au]
+        default: all
+      year:
+        description: 'Year(s), e.g. 2027 or 2026,2027. "auto" = this year and next'
+        type: string
+        default: auto
+      dry_run:
+        description: Dry run (pull and report, do not commit or deploy)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-holidays
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Pull and commit holiday files
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Pull holiday pages
+        id: pull
+        continue-on-error: true
+        env:
+          COUNTRY: ${{ inputs.country || 'all' }}
+          YEAR: ${{ inputs.year || 'auto' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          set +e
+          npx tsx scripts/update-holidays.ts --country "$COUNTRY" --year "$YEAR" $DRY_RUN 2>&1 | tee update-report.txt
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo '## Holiday update'
+            echo ''
+            echo '| Status | Meaning |'
+            echo '|---|---|'
+            echo '| `wrote` | Dates changed; file updated |'
+            echo '| `checked` | Dates unchanged; last-checked time refreshed |'
+            echo '| `waiting` | Next year not published yet (not a failure) |'
+            echo '| `skipped` | Source or guard failed; file left unchanged |'
+            echo ''
+            echo '```'
+            cat update-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit changed holiday files
+        id: commit
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git add data/holidays
+          if git diff --cached --quiet; then
+            echo "No holiday file changed."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached -U0 | grep -qE '^[+-]\s+"(date|rangeEnd|originalDate|name)"'; then
+            msg="Update holiday dates"
+          else
+            msg="Confirm holiday data (last-checked time)"
+          fi
+          git commit -m "$msg"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Open GitHub issue on skip (scheduled runs only)
+        if: steps.pull.outputs.exit_code == '1' && github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('update-report.txt', 'utf8');
+            const month = new Date().toISOString().slice(0, 7);
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'data-accuracy',
+            });
+            if (existing.data.length > 0) {
+              console.log('Issue already open — skipping creation.');
+              return;
+            }
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Holiday pull skipped (${month})`,
+              labels: ['data-accuracy'],
+              body: [
+                '## Holiday pull skipped',
+                '',
+                'A country-year failed its source check or its size check. That file was left unchanged.',
+                '',
+                '```',
+                report.slice(0, 6000),
+                '```',
+                '',
+                '> _This issue was opened automatically by the `update-holidays` workflow._',
+              ].join('\n'),
+            });
+
+      - name: Fail the job when a year was skipped
+        if: steps.pull.outputs.exit_code == '1'
+        run: exit 1
+
+  # A push made with GITHUB_TOKEN does not trigger deploy.yml, so deploy explicitly.
+  # Runs even when the update job failed for one year, as long as something was committed.
+  deploy:
+    name: Publish website
+    needs: update
+    if: ${{ always() && needs.update.outputs.pushed == 'true' }}
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.update.outputs.sha }}

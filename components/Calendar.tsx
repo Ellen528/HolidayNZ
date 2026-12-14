@@ -54,7 +54,11 @@ const Calendar: React.FC<CalendarProps> = ({
   };
 
   // Build the pill label text, adding state tags for AU all-states view
-  const getPillLabel = (h: Holiday, c: Country, state: StateId | null): string => {
+  const getPillLabel = (h: Holiday, c: Country, state: StateId | null): string =>
+    `${h.estimated || h.statesEstimated ? '🚩 ' : ''}${basePillLabel(h, c, state)}`;
+
+  // 🚩 marks a date (or state list) from the app's rules, not an official page
+  const basePillLabel = (h: Holiday, c: Country, state: StateId | null): string => {
     if (h.rangeEnd) return `🎒 ${h.name.replace('School Holidays — ', '')}`;
     // AU all-states view: tag 1–3 states so user can tell states apart at a glance
     if (c === 'au' && state === null && h.stateIds && h.stateIds.length >= 1 && h.stateIds.length <= 3) {

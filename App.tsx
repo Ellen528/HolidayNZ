@@ -2,8 +2,9 @@ import React, { useState, useMemo } from 'react';
 import Calendar from './components/Calendar';
 import NZMap from './components/NZMap';
 import AUMap from './components/AUMap';
-import { getHolidaysForYear as getNZHolidays } from './services/holidayService';
-import { getAustraliaHolidaysForYear as getAUHolidays, getStateName, STATE_NAMES } from './services/australiaHolidayService';
+import { getStateName, STATE_NAMES } from './services/australiaHolidayService';
+import DataStatusFooter from './components/DataStatusFooter';
+import { getDataStatus, loadHolidaysForYear } from './services/holidayLoader';
 import { CalendarDay, Country, Holiday, HolidayType, RegionId, StateId } from './types';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -26,9 +27,11 @@ const App: React.FC = () => {
 
   // All holidays for the current year/country (unfiltered by state)
   const yearHolidays = useMemo(
-    () => (country === 'nz' ? getNZHolidays(year) : getAUHolidays(year)),
+    () => loadHolidaysForYear(country, year),
     [country, year],
   );
+
+  const dataStatus = useMemo(() => getDataStatus(country, year), [country, year]);
 
   // Holidays shown on the calendar
   // NZ:              all holidays
@@ -142,7 +145,7 @@ const App: React.FC = () => {
     const todayYear = today.getFullYear();
 
     const publicFrom = (y: number): Holiday[] => {
-      const all = country === 'nz' ? getNZHolidays(y) : getAUHolidays(y);
+      const all = loadHolidaysForYear(country, y);
       return all.filter(h => {
         if (h.type !== HolidayType.Public) return false;
         if (country === 'au' && selectedState && h.stateIds && !h.stateIds.includes(selectedState)) return false;
@@ -182,11 +185,12 @@ const App: React.FC = () => {
     ? `Regional holidays in ${currentDate.toLocaleDateString('en-AU', { month: 'long' })}`
     : `State holidays in ${currentDate.toLocaleDateString('en-AU', { month: 'long' })}`;
 
-  const sourceHref = country === 'nz'
-    ? 'https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates/'
-    : 'https://www.fairwork.gov.au/employment-conditions/public-holidays';
+  // Public-holiday source actually used for this year's data file; the usual source otherwise
+  const sourceHref = dataStatus.sources[0] ?? (country === 'nz'
+    ? 'https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates'
+    : 'https://www.fairwork.gov.au/employment-conditions/public-holidays');
 
-  const sourceLabel = country === 'nz' ? 'employment.govt.nz' : 'fairwork.gov.au';
+  const sourceLabel = new URL(sourceHref).hostname.replace(/^www\./, '');
 
   // ─── Render ───────────────────────────────────────────────────────────────
   return (
@@ -434,6 +438,16 @@ const App: React.FC = () => {
                       </div>
                     )}
 
+                    {/* Estimated-date notice */}
+                    {(selectedHoliday.estimated || selectedHoliday.statesEstimated) && (
+                      <div className="text-xs bg-red-50 border border-red-200 rounded-lg px-3 py-2.5 text-red-700">
+                        <span className="font-semibold">🚩 {selectedHoliday.estimated ? 'Estimated date' : 'Estimated states'}</span> —{' '}
+                        {selectedHoliday.estimated
+                          ? 'calculated from holiday rules; not listed by the official source checked for this year.'
+                          : 'the date is official, but which states observe it comes from holiday rules.'}
+                      </div>
+                    )}
+
                     {/* Description */}
                     {selectedHoliday.description && (
                       <div className="border-t border-slate-100 pt-4">
@@ -474,7 +488,7 @@ const App: React.FC = () => {
                       <div className="border-t border-slate-100 pt-4">
                         <a
                           href={country === 'nz'
-                            ? 'https://www.minedu.govt.nz/NZEducation/EducationPolicies/Schools/SchoolOperations/Attendance/SchoolTermDatesAndHolidays.aspx'
+                            ? 'https://www.education.govt.nz/school-terms-and-holidays-dates'
                             : 'https://www.australia.com/en/facts-and-planning/when-to-go/school-holidays.html'}
                           target="_blank" rel="noopener noreferrer"
                           className="text-xs text-indigo-500 hover:underline flex items-center gap-1"
@@ -494,6 +508,8 @@ const App: React.FC = () => {
           </div>
         </div>
       </main>
+
+      <DataStatusFooter country={country} year={year} status={dataStatus} />
     </div>
   );
 };

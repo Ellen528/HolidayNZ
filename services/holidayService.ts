@@ -77,6 +77,22 @@ const nearestMonday = (date: Date): Date => {
   return daysBack <= daysForward ? addDays(date, -daysBack) : addDays(date, daysForward);
 };
 
+/**
+ * School breaks from the Ministry of Education term dates
+ * (https://www.education.govt.nz/school-terms-and-holidays-dates).
+ * Each break runs from the day after a term ends to the day before the next term starts.
+ * Term 4 ends "no later than" a Friday, so the summer break starts the next Saturday at the latest.
+ * Summer is cut at 31 December because each calendar year is loaded separately.
+ */
+export const NZ_SCHOOL_BREAKS: Record<number, Record<'t1' | 't2' | 't3' | 't4', [string, string]>> = {
+  2026: {
+    t1: ['2026-04-03', '2026-04-19'],
+    t2: ['2026-07-04', '2026-07-19'],
+    t3: ['2026-09-26', '2026-10-11'],
+    t4: ['2026-12-19', '2026-12-31'],
+  },
+};
+
 // ─── Main export ───────────────────────────────────────────────────────────────
 
 export const getHolidaysForYear = (year: number): Holiday[] => {
@@ -283,33 +299,36 @@ export const getHolidaysForYear = (year: number): Holiday[] => {
     description: "Celebrates the anniversary of Westland Province, which was separated from Canterbury Province in December 1873. The West Coast is known for its wild landscapes, glaciers, and gold-mining history.",
   });
 
-  // ── School Holidays (Approximate — verify with Ministry of Education) ──────
+  // ── School Holidays ────────────────────────────────────────────────────────
   // Stored as range objects. Only the start date shows a pill in the calendar;
   // all days within the range get a tinted school-break background.
-  const t1Start = addDays(easterSunday, 14);
-  const t1End   = addDays(t1Start, 13);
-  const t2Start = new Date(year, 6, 6);
-  const t2End   = new Date(year, 6, 19);
-  const t3Start = new Date(year, 8, 27);
-  const t3End   = new Date(year, 9, 11);
-  const t4Start = new Date(year, 11, 20);
-  const t4End   = new Date(year, 11, 31);
+  // Years in NZ_SCHOOL_BREAKS use Ministry of Education dates; other years are approximate.
+  const known = NZ_SCHOOL_BREAKS[year];
+  const local = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+  const t1Start = known ? local(known.t1[0]) : addDays(easterSunday, 14);
+  const t1End   = known ? local(known.t1[1]) : addDays(t1Start, 13);
+  const t2Start = known ? local(known.t2[0]) : new Date(year, 6, 6);
+  const t2End   = known ? local(known.t2[1]) : new Date(year, 6, 19);
+  const t3Start = known ? local(known.t3[0]) : new Date(year, 8, 27);
+  const t3End   = known ? local(known.t3[1]) : new Date(year, 9, 11);
+  const t4Start = known ? local(known.t4[0]) : new Date(year, 11, 20);
+  const t4End   = known ? local(known.t4[1]) : new Date(year, 11, 31);
 
   const schoolBreaks = [
     {
       id: `school-t1-${year}`, name: "School Holidays — Term 1 Break",
       start: t1Start, end: t1End,
-      description: "End-of-Term 1 school holidays (approximately two weeks). Exact dates are gazetted annually by the Ministry of Education — check minedu.govt.nz for confirmed dates.",
+      description: "End-of-Term 1 school holidays (approximately two weeks). Exact dates are gazetted annually by the Ministry of Education — check education.govt.nz for confirmed dates.",
     },
     {
       id: `school-t2-${year}`, name: "School Holidays — Term 2 Break",
       start: t2Start, end: t2End,
-      description: "Mid-year school holidays (approximately two weeks). Exact dates are gazetted annually by the Ministry of Education — check minedu.govt.nz for confirmed dates.",
+      description: "Mid-year school holidays (approximately two weeks). Exact dates are gazetted annually by the Ministry of Education — check education.govt.nz for confirmed dates.",
     },
     {
       id: `school-t3-${year}`, name: "School Holidays — Term 3 Break",
       start: t3Start, end: t3End,
-      description: "End-of-Term 3 school holidays (approximately two weeks). Exact dates are gazetted annually by the Ministry of Education — check minedu.govt.nz for confirmed dates.",
+      description: "End-of-Term 3 school holidays (approximately two weeks). Exact dates are gazetted annually by the Ministry of Education — check education.govt.nz for confirmed dates.",
     },
     {
       id: `school-t4-${year}`, name: "School Holidays — Summer Break",
@@ -323,7 +342,10 @@ export const getHolidaysForYear = (year: number): Holiday[] => {
       id: b.id, name: b.name,
       date: b.start, rangeEnd: b.end,
       type: HolidayType.School,
-      description: b.description,
+      description: known
+        ? `${b.name.replace('School Holidays — ', '')} for ${year}, from the Ministry of Education term dates.`
+        : b.description,
+      verified: known ? true : undefined,
     });
   });
 
