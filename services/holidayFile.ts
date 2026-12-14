@@ -16,6 +16,8 @@ export interface HolidayRecord {
   estimated?: boolean;
   /** True when the date is official but the list of states comes from the app's rules. */
   statesEstimated?: boolean;
+  /** A window, not a firm break: e.g. NZ schools each open on their own day within these dates. */
+  isWindow?: boolean;
 }
 
 export type SectionName = 'public' | 'school';
@@ -57,6 +59,7 @@ export function recordsToHolidays(records: HolidayRecord[]): Holiday[] {
     description: record.description,
     estimated: record.estimated || undefined,
     statesEstimated: record.statesEstimated || undefined,
+    isWindow: record.isWindow || undefined,
   }));
 }
 
@@ -100,6 +103,7 @@ function rowKey(row: HolidayRecord): string {
     states,
     row.estimated ? 'estimated' : '',
     row.statesEstimated ? 'statesEstimated' : '',
+    row.isWindow ? 'window' : '',
   ].join('|');
 }
 
@@ -129,5 +133,6 @@ export function holidayToRecord(holiday: Holiday): HolidayRecord {
   if (holiday.regionIds?.length) record.regionIds = [...holiday.regionIds];
   if (holiday.stateIds?.length) record.stateIds = [...holiday.stateIds];
   if (holiday.description) record.description = holiday.description;
+  if (holiday.isWindow) record.isWindow = true;
   return record;
 }

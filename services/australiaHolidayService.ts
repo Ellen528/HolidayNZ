@@ -279,16 +279,23 @@ export const getAustraliaHolidaysForYear = (year: number): Holiday[] => {
 
   // ── School Holidays ────────────────────────────────────────────────────────
   const allStates = Object.values(StateId);
+  const local = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+
+  // January end of last year's summer: approximate (most states start Term 1 in the last week of January)
+  allStates.forEach(state => {
+    const sName = getStateName(state);
+    holidays.push({ id: `au-t0-${state}-${year}`, name: 'School Holidays — Summer Break (continued)', date: new Date(year, 0, 1), rangeEnd: new Date(year, 0, 27), type: HolidayType.School, stateIds: [state], description: `${sName} summer school holidays continue until Term 1 starts. Approximate end date — verify at the ${sName} education department website.` });
+  });
 
   if (year === 2026) {
     allStates.forEach(state => {
       const t = AU_SCHOOL_2026[state];
       const sName = getStateName(state);
       const note = `Hand-entered 2026 dates; check the ${sName} education department for confirmed dates.`;
-      holidays.push({ id: `au-t1-${state}-2026`, name: 'School Holidays — Term 1 Break', date: new Date(t.t1s), rangeEnd: new Date(t.t1e), type: HolidayType.School, stateIds: [state], description: `${sName} end-of-Term 1 school holidays. ${note}` });
-      holidays.push({ id: `au-t2-${state}-2026`, name: 'School Holidays — Term 2 Break', date: new Date(t.t2s), rangeEnd: new Date(t.t2e), type: HolidayType.School, stateIds: [state], description: `${sName} mid-year school holidays. ${note}` });
-      holidays.push({ id: `au-t3-${state}-2026`, name: 'School Holidays — Term 3 Break', date: new Date(t.t3s), rangeEnd: new Date(t.t3e), type: HolidayType.School, stateIds: [state], description: `${sName} end-of-Term 3 school holidays. ${note}` });
-      holidays.push({ id: `au-t4-${state}-2026`, name: 'School Holidays — Summer Break', date: new Date(t.t4s), rangeEnd: new Date(t.t4e), type: HolidayType.School, stateIds: [state], description: `${sName} summer school holidays starting mid-December. ${note}` });
+      holidays.push({ id: `au-t1-${state}-2026`, name: 'School Holidays — Term 1 Break', date: local(t.t1s), rangeEnd: local(t.t1e), type: HolidayType.School, stateIds: [state], description: `${sName} end-of-Term 1 school holidays. ${note}` });
+      holidays.push({ id: `au-t2-${state}-2026`, name: 'School Holidays — Term 2 Break', date: local(t.t2s), rangeEnd: local(t.t2e), type: HolidayType.School, stateIds: [state], description: `${sName} mid-year school holidays. ${note}` });
+      holidays.push({ id: `au-t3-${state}-2026`, name: 'School Holidays — Term 3 Break', date: local(t.t3s), rangeEnd: local(t.t3e), type: HolidayType.School, stateIds: [state], description: `${sName} end-of-Term 3 school holidays. ${note}` });
+      holidays.push({ id: `au-t4-${state}-2026`, name: 'School Holidays — Summer Break', date: local(t.t4s), rangeEnd: local(t.t4e), type: HolidayType.School, stateIds: [state], description: `${sName} summer school holidays starting mid-December. ${note}` });
     });
   } else {
     // Approximate per-state pattern for non-2026 years

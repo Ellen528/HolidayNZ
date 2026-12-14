@@ -1,8 +1,8 @@
 {
   "country": "au",
   "year": 2026,
-  "pulledAt": "2026-12-14T01:28:29.875Z",
-  "checkedAt": "2026-12-14T01:28:29.875Z",
+  "pulledAt": "2026-12-14T02:28:40.165Z",
+  "checkedAt": "2026-12-14T02:28:40.165Z",
   "sources": [
     "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays",
     "https://education.nsw.gov.au/schooling/calendars/2026",
@@ -621,6 +621,17 @@
       "estimated": true
     },
     {
+      "id": "au-t0-act-2026",
+      "name": "School Holidays — Summer Break (continued)",
+      "date": "2026-01-01",
+      "rangeEnd": "2026-02-01",
+      "type": "school",
+      "stateIds": [
+        "act"
+      ],
+      "description": "ACT summer school holidays continue until Term 1 starts, from the term dates on data.act.gov.au."
+    },
+    {
       "id": "au-t1-act-2026",
       "name": "School Holidays — Term 1 Break",
       "date": "2026-04-03",
@@ -665,6 +676,17 @@
       "description": "ACT summer school holidays after Term 4, from the term dates on data.act.gov.au. Continues into the next year."
     },
     {
+      "id": "au-t0-nsw-2026",
+      "name": "School Holidays — Summer Break (continued)",
+      "date": "2026-01-01",
+      "rangeEnd": "2026-02-01",
+      "type": "school",
+      "stateIds": [
+        "nsw"
+      ],
+      "description": "NSW summer school holidays continue until Term 1 starts, from the term dates on education.nsw.gov.au."
+    },
+    {
       "id": "au-t1-nsw-2026",
       "name": "School Holidays — Term 1 Break",
       "date": "2026-04-03",
@@ -707,6 +729,18 @@
         "nsw"
       ],
       "description": "NSW summer school holidays after Term 4, from the term dates on education.nsw.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t0-nt-2026",
+      "name": "School Holidays — Summer Break (continued)",
+      "date": "2026-01-01",
+      "type": "school",
+      "rangeEnd": "2026-01-27",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "Western Australia summer school holidays continue until Term 1 starts. Approximate end date — verify at the Western Australia education department website.",
+      "estimated": true
     },
     {
       "id": "au-t1-nt-2026",
@@ -754,6 +788,18 @@
         "nt"
       ],
       "description": "WA summer school holidays after Term 4, from the term dates on education.wa.edu.au. Continues into the next year.",
+      "estimated": true
+    },
+    {
+      "id": "au-t0-qld-2026",
+      "name": "School Holidays — Summer Break (continued)",
+      "date": "2026-01-01",
+      "type": "school",
+      "rangeEnd": "2026-01-27",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "Western Australia summer school holidays continue until Term 1 starts. Approximate end date — verify at the Western Australia education department website.",
       "estimated": true
     },
     {
@@ -805,6 +851,17 @@
       "estimated": true
     },
     {
+      "id": "au-t0-sa-2026",
+      "name": "School Holidays — Summer Break (continued)",
+      "date": "2026-01-01",
+      "rangeEnd": "2026-01-26",
+      "type": "school",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "South Australia summer school holidays continue until Term 1 starts, from the term dates on education.sa.gov.au."
+    },
+    {
       "id": "au-t1-sa-2026",
       "name": "School Holidays — Term 1 Break",
       "date": "2026-04-11",
@@ -847,6 +904,17 @@
         "sa"
       ],
       "description": "South Australia summer school holidays after Term 4, from the term dates on education.sa.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t0-tas-2026",
+      "name": "School Holidays — Summer Break (continued)",
+      "date": "2026-01-01",
+      "rangeEnd": "2026-02-04",
+      "type": "school",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Tasmania summer school holidays continue until Term 1 starts, from the term dates on decyp.tas.gov.au."
     },
     {
       "id": "au-t1-tas-2026",
@@ -893,6 +961,17 @@
       "description": "Tasmania summer school holidays after Term 4, from the term dates on decyp.tas.gov.au. Continues into the next year."
     },
     {
+      "id": "au-t0-vic-2026",
+      "name": "School Holidays — Summer Break (continued)",
+      "date": "2026-01-01",
+      "rangeEnd": "2026-01-27",
+      "type": "school",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "Victoria summer school holidays continue until Term 1 starts, from the term dates on vic.gov.au."
+    },
+    {
       "id": "au-t1-vic-2026",
       "name": "School Holidays — Term 1 Break",
       "date": "2026-04-03",
@@ -935,6 +1014,17 @@
         "vic"
       ],
       "description": "Victoria summer school holidays after Term 4, from the term dates on vic.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t0-wa-2026",
+      "name": "School Holidays — Summer Break (continued)",
+      "date": "2026-01-01",
+      "rangeEnd": "2026-02-01",
+      "type": "school",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "WA summer school holidays continue until Term 1 starts, from the term dates on education.wa.edu.au."
     },
     {
       "id": "au-t1-wa-2026",

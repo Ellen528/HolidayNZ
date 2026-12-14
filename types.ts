@@ -51,7 +51,8 @@ export interface Holiday {
   description?: string;
   estimated?: boolean;    // Date from the app's rules, not confirmed by an official page
   statesEstimated?: boolean; // Date official, but which states observe it comes from rules
-  verified?: boolean;     // Formula-only: date hand-checked against an official page
+  verified?: boolean;
+  isWindow?: boolean;     // A window, not a firm break (NZ Term 1: each school opens on its own day)     // Formula-only: date hand-checked against an official page
 }
 
 export interface CalendarDay {
@@ -59,6 +60,7 @@ export interface CalendarDay {
   isCurrentMonth: boolean;
   holidays: Holiday[];
   isInSchoolBreak: boolean; // True if this day falls within any school holiday range
+  isInSchoolWindow: boolean; // True if this day falls in a window where only some schools are on holiday
 }
 
 export interface ActivitySuggestion {

@@ -172,22 +172,41 @@ function addDays(isoDate: string, days: number): string {
   return iso(date.getFullYear(), date.getMonth() + 1, date.getDate());
 }
 
-/** Four school-break rows for one state from its four terms. */
+/** The name of the January part of the summer break, shared by AU and NZ. */
+export const SUMMER_CONTINUED = 'School Holidays — Summer Break (continued)';
+
+/**
+ * Five school-break rows for one state from its four terms: the January end of last year's
+ * summer (1 January to the day before Term 1), the three mid-year breaks, and this year's summer.
+ */
 export function breaksFromTerms(state: string, year: number, terms: Term[], source: string): HolidayRecord[] {
   const names = ['Term 1 Break', 'Term 2 Break', 'Term 3 Break', 'Summer Break'];
   const host = new URL(source).hostname.replace(/^www\./, '');
-  return names.map((name, i) => ({
+  const rows: HolidayRecord[] = [];
+  if (terms[0].start > iso(year, 1, 1)) {
+    rows.push({
+      id: `au-t0-${state}-${year}`,
+      name: SUMMER_CONTINUED,
+      date: iso(year, 1, 1),
+      rangeEnd: addDays(terms[0].start, -1),
+      type: 'school',
+      stateIds: [state],
+      description: `${STATE_NAMES[state]} summer school holidays continue until Term 1 starts, from the term dates on ${host}.`,
+    });
+  }
+  names.forEach((name, i) => rows.push({
     id: `au-t${i + 1}-${state}-${year}`,
     name: `School Holidays — ${name}`,
     date: addDays(terms[i].end, 1),
     rangeEnd: i < 3 ? addDays(terms[i + 1].start, -1) : iso(year, 12, 31),
-    type: 'school' as const,
+    type: 'school',
     stateIds: [state],
     description:
       i < 3
         ? `${STATE_NAMES[state]} school holidays between Term ${i + 1} and Term ${i + 2}, from the term dates on ${host}.`
         : `${STATE_NAMES[state]} summer school holidays after Term 4, from the term dates on ${host}. Continues into the next year.`,
   }));
+  return rows;
 }
 
 const pageCache = new Map<string, Promise<string>>();

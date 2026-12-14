@@ -1,8 +1,8 @@
 {
   "country": "nz",
   "year": 2027,
-  "pulledAt": "2026-12-14T01:17:36.875Z",
-  "checkedAt": "2026-12-14T01:27:05.010Z",
+  "pulledAt": "2026-12-14T02:33:29.995Z",
+  "checkedAt": "2026-12-14T02:33:29.995Z",
   "sources": [
     "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates",
     "https://www.education.govt.nz/school-terms-and-holidays-dates"
@@ -231,6 +231,23 @@
         "chatham"
       ],
       "description": "Date from employment.govt.nz."
+    },
+    {
+      "id": "school-t0-2027",
+      "name": "School Holidays — Summer Break (continued)",
+      "date": "2027-01-01",
+      "rangeEnd": "2027-01-27",
+      "type": "school",
+      "description": "Summer school holidays continue into 2027 for every school until Term 1 opens. Schools open between Thursday 28 January and Wednesday 3 February. Source: Ministry of Education."
+    },
+    {
+      "id": "school-t1-window-2027",
+      "name": "School Holidays — Term 1 Start Window",
+      "date": "2027-01-28",
+      "rangeEnd": "2027-02-02",
+      "type": "school",
+      "isWindow": true,
+      "description": "Each school chooses its own Term 1 opening day between Thursday 28 January and Wednesday 3 February. During these days some schools have started and others are still on holiday — check your school's dates. Source: Ministry of Education."
     },
     {
       "id": "school-t1-2027",

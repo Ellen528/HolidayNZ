@@ -17,7 +17,7 @@ const html =
     'Saturday 4 July to Sunday 19 July 2026.',
     'Saturday 26 September to Sunday 11 October 2026.',
     "Start no later than Saturday 19 December 2026 and run for 5 or 6 weeks (from school's closing date until opening date of school the following year).") +
-  `<h2 id="2027-school-terms-1">2027 school terms</h2><h3>Term 1</h3><p>Starts between Thursday 28 January and Wednesday 3 February and ends Friday 9 April 2027.</p>` +
+  `<h2 id="2027-school-terms-1">2027 school terms</h2><h3>Term 1 (up to 11 weeks)<a class="anchorHeading">#</a></h3><p>Starts between Thursday 28 January and Wednesday 3 February and ends Friday 9 April 2027.</p>` +
   section(2027,
     'Saturday 10 April to Monday 26 April 2027.',
     'Saturday 3 July to Sunday 18 July 2027.',
@@ -39,10 +39,28 @@ test('parseNzSchoolHtml reads the four breaks for a year', () => {
 });
 
 test('parseNzSchoolHtml ignores the table of contents and the terms section', () => {
-  const rows = parseNzSchoolHtml(html, 2027);
+  const rows = parseNzSchoolHtml(html, 2027).filter((r) => !r.name.includes('continued') && !r.isWindow);
   assert.equal(rows.length, 4);
   assert.equal(rows[0].date, '2027-04-10');
   assert.equal(rows[3].date, '2027-12-18');
+});
+
+test('parseNzSchoolHtml adds the January summer row up to the earliest Term 1 start', () => {
+  const rows = parseNzSchoolHtml(html, 2027);
+  assert.equal(rows.length, 6);
+  assert.equal(rows[0].name, 'School Holidays — Summer Break (continued)');
+  assert.equal(rows[0].date, '2027-01-01');
+  assert.equal(rows[0].rangeEnd, '2027-01-27');
+  assert.equal(rows[0].isWindow, undefined);
+  assert.match(rows[0].description ?? '', /28 January and Wednesday 3 February/);
+  // The window: earliest opening to the day before the latest opening
+  assert.equal(rows[1].name, 'School Holidays — Term 1 Start Window');
+  assert.equal(rows[1].isWindow, true);
+  assert.equal(rows[1].date, '2027-01-28');
+  assert.equal(rows[1].rangeEnd, '2027-02-02');
+  assert.match(rows[1].description ?? '', /check your school/);
+  // 2026 has no terms section in this fixture: no January row, the four breaks still parse.
+  assert.equal(parseNzSchoolHtml(html, 2026).length, 4);
 });
 
 test('parseNzSchoolHtml returns nothing for an unlisted year', () => {

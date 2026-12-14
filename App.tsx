@@ -53,18 +53,20 @@ const App: React.FC = () => {
     const days: CalendarDay[] = [];
 
     const schoolRanges = filteredHolidays.filter(h => h.type === HolidayType.School && h.rangeEnd);
-    const inSchoolBreak = (d: Date): boolean =>
-      schoolRanges.some(h => {
-        const s = new Date(h.date.getFullYear(), h.date.getMonth(), h.date.getDate());
-        const e = new Date(h.rangeEnd!.getFullYear(), h.rangeEnd!.getMonth(), h.rangeEnd!.getDate());
-        const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        return t >= s && t <= e;
-      });
+    const inRange = (d: Date, h: Holiday): boolean => {
+      const s = new Date(h.date.getFullYear(), h.date.getMonth(), h.date.getDate());
+      const e = new Date(h.rangeEnd!.getFullYear(), h.rangeEnd!.getMonth(), h.rangeEnd!.getDate());
+      const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      return t >= s && t <= e;
+    };
+    // Firm breaks tint the day; windows (some schools open, some not) get their own striped style
+    const inSchoolBreak = (d: Date): boolean => schoolRanges.some(h => !h.isWindow && inRange(d, h));
+    const inSchoolWindow = (d: Date): boolean => schoolRanges.some(h => h.isWindow && inRange(d, h));
 
     // Prev-month filler
     for (let i = 0; i < startDow; i++) {
       const d = new Date(year, month, -startDow + 1 + i);
-      days.push({ date: d, isCurrentMonth: false, holidays: [], isInSchoolBreak: inSchoolBreak(d) });
+      days.push({ date: d, isCurrentMonth: false, holidays: [], isInSchoolBreak: inSchoolBreak(d), isInSchoolWindow: inSchoolWindow(d) });
     }
 
     // In AU all-states view, merge same-name holidays on the same day
@@ -94,14 +96,14 @@ const App: React.FC = () => {
       const raw = filteredHolidays.filter(
         h => h.date.getDate() === d.getDate() && h.date.getMonth() === d.getMonth(),
       );
-      days.push({ date: d, isCurrentMonth: true, holidays: dedupeDay(raw), isInSchoolBreak: inSchoolBreak(d) });
+      days.push({ date: d, isCurrentMonth: true, holidays: dedupeDay(raw), isInSchoolBreak: inSchoolBreak(d), isInSchoolWindow: inSchoolWindow(d) });
     }
 
     // Next-month filler
     const rem = 42 - days.length;
     for (let i = 1; i <= rem; i++) {
       const d = new Date(year, month + 1, i);
-      days.push({ date: d, isCurrentMonth: false, holidays: [], isInSchoolBreak: inSchoolBreak(d) });
+      days.push({ date: d, isCurrentMonth: false, holidays: [], isInSchoolBreak: inSchoolBreak(d), isInSchoolWindow: inSchoolWindow(d) });
     }
     return days;
   }, [currentDate, filteredHolidays]);
@@ -294,6 +296,14 @@ const App: React.FC = () => {
                 <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold border border-indigo-100">
                   <span className="w-2 h-2 rounded-full bg-indigo-500" /> {country === 'nz' ? 'Regional' : 'State'}
                 </div>
+                {yearHolidays.some(h => h.isWindow) && (
+                  <div
+                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-amber-700 text-xs font-semibold border border-dashed border-amber-400"
+                    title="Each school opens on its own day in this window; some students are still on holiday"
+                  >
+                    <span className="w-2 h-2 rounded-full border border-amber-400" /> Start window
+                  </div>
+                )}
               </div>
             </div>
 
@@ -418,6 +428,14 @@ const App: React.FC = () => {
                         )}
                       </div>
                     </div>
+
+                    {/* Start-window notice */}
+                    {selectedHoliday.isWindow && (
+                      <div className="text-xs bg-amber-50 border border-dashed border-amber-300 rounded-lg px-3 py-2.5 text-amber-800">
+                        <span className="font-semibold">Start window, not a fixed holiday</span> — each school picks its own opening day in this range.
+                        Some schools have started, others are still on holiday. Check your school's dates.
+                      </div>
+                    )}
 
                     {/* Mondayisation notice */}
                     {isShifted(selectedHoliday) && (
