@@ -70,10 +70,11 @@ test('breaksFromTerms runs from the day after a term to the day before the next'
     { start: '2027-07-12', end: '2027-09-17' }, { start: '2027-10-05', end: '2027-12-10' },
   ], 'https://education.qld.gov.au/x');
   assert.deepEqual(rows.map((r) => `${r.date}>${r.rangeEnd}`), [
-    '2027-03-26>2027-04-11', '2027-06-26>2027-07-11', '2027-09-18>2027-10-04', '2027-12-11>2027-12-31',
+    '2027-01-01>2027-01-26', '2027-03-26>2027-04-11', '2027-06-26>2027-07-11', '2027-09-18>2027-10-04', '2027-12-11>2027-12-31',
   ]);
   assert.deepEqual(rows[0].stateIds, ['qld']);
-  assert.equal(rows[3].name, 'School Holidays — Summer Break');
+  assert.equal(rows[0].name, 'School Holidays — Summer Break (continued)');
+  assert.equal(rows[4].name, 'School Holidays — Summer Break');
 });
 
 test('parseActOpenData reads begin/end rows and needs all eight', () => {

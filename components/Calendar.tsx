@@ -37,10 +37,11 @@ const Calendar: React.FC<CalendarProps> = ({
   const handleYearChange = (e: React.ChangeEvent<HTMLSelectElement>) =>
     onDateChange(new Date(parseInt(e.target.value), currentDate.getMonth(), 1));
 
-  const holidayPillClass = (type: HolidayType, isSelected: boolean): string => {
+  const holidayPillClass = (type: HolidayType, isSelected: boolean, isWindow = false): string => {
     if (isSelected) {
       return 'bg-slate-800 text-white border-slate-700 ring-1 ring-slate-500';
     }
+    if (isWindow) return 'bg-white text-amber-800 border-dashed border-amber-400 hover:bg-amber-50';
     switch (type) {
       case HolidayType.Public:
         return 'bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200';
@@ -163,6 +164,8 @@ const Calendar: React.FC<CalendarProps> = ({
           // but only when it's NOT also the start of a school holiday (avoids double-tinting)
           const hasSchoolPill = day.holidays.some(h => h.type === HolidayType.School);
           const showBreakBand = day.isInSchoolBreak && !hasSchoolPill;
+          // Start window: diagonal amber stripes = "some schools still on holiday"
+          const showWindow = day.isInSchoolWindow && !day.isInSchoolBreak && day.isCurrentMonth;
 
           return (
             <div
@@ -170,6 +173,8 @@ const Calendar: React.FC<CalendarProps> = ({
               className={`min-h-[90px] border-b border-r border-slate-100 p-1.5 transition-colors
                 ${!day.isCurrentMonth ? 'bg-slate-50/70' : showBreakBand ? 'bg-amber-50/40' : 'bg-white'}
               `}
+              style={showWindow ? { backgroundImage: 'repeating-linear-gradient(135deg, rgba(251,191,36,0.14) 0 6px, transparent 6px 12px)' } : undefined}
+              title={showWindow ? 'Term 1 start window: some schools are still on holiday' : undefined}
             >
               <div className="flex justify-between items-start mb-1">
                 <span
@@ -183,6 +188,9 @@ const Calendar: React.FC<CalendarProps> = ({
                 {showBreakBand && day.isCurrentMonth && (
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-300 mt-1 mr-0.5 flex-shrink-0" />
                 )}
+                {showWindow && !hasSchoolPill && (
+                  <span className="w-1.5 h-1.5 rounded-full border border-amber-400 mt-1 mr-0.5 flex-shrink-0" />
+                )}
               </div>
 
               <div className="space-y-0.5">
@@ -192,7 +200,7 @@ const Calendar: React.FC<CalendarProps> = ({
                   <button
                     key={holiday.id}
                     onClick={e => { e.stopPropagation(); onHolidayClick(holiday); }}
-                    className={`w-full text-left text-[10px] sm:text-xs px-1.5 py-0.5 rounded border leading-tight truncate transition-all ${holidayPillClass(holiday.type, isSelected)}`}
+                    className={`w-full text-left text-[10px] sm:text-xs px-1.5 py-0.5 rounded border leading-tight truncate transition-all ${holidayPillClass(holiday.type, isSelected, holiday.isWindow)}`}
                     title={holiday.stateIds ? `${holiday.name} — ${holiday.stateIds.map(s => s.toUpperCase()).join(', ')}` : holiday.name}
                   >
                     {getPillLabel(holiday, country, selectedState)}

@@ -1,8 +1,8 @@
 {
   "country": "nz",
   "year": 2026,
-  "pulledAt": "2026-12-14T01:09:44.468Z",
-  "checkedAt": "2026-12-14T01:27:03.275Z",
+  "pulledAt": "2026-12-14T02:33:29.535Z",
+  "checkedAt": "2026-12-14T02:33:29.535Z",
   "sources": [
     "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates",
     "https://www.education.govt.nz/school-terms-and-holidays-dates"
@@ -230,36 +230,53 @@
       "description": "Date from employment.govt.nz."
     },
     {
+      "id": "school-t0-2026",
+      "name": "School Holidays — Summer Break (continued)",
+      "date": "2026-01-01",
+      "rangeEnd": "2026-01-25",
+      "type": "school",
+      "description": "Summer school holidays continue into 2026 for every school until Term 1 opens. Schools open between Monday 26 January and Monday 9 February. Source: Ministry of Education."
+    },
+    {
+      "id": "school-t1-window-2026",
+      "name": "School Holidays — Term 1 Start Window",
+      "date": "2026-01-26",
+      "rangeEnd": "2026-02-08",
+      "type": "school",
+      "isWindow": true,
+      "description": "Each school chooses its own Term 1 opening day between Monday 26 January and Monday 9 February. During these days some schools have started and others are still on holiday — check your school's dates. Source: Ministry of Education."
+    },
+    {
       "id": "school-t1-2026",
       "name": "School Holidays — Term 1 Break",
       "date": "2026-04-03",
-      "type": "school",
       "rangeEnd": "2026-04-19",
-      "description": "End-of-Term 1 school holidays (approximately two weeks). Exact dates are gazetted annually by the Ministry of Education — check minedu.govt.nz for confirmed dates."
+      "type": "school",
+      "description": "School holidays after Term 1, from the Ministry of Education term dates."
     },
     {
       "id": "school-t2-2026",
       "name": "School Holidays — Term 2 Break",
       "date": "2026-07-04",
-      "type": "school",
       "rangeEnd": "2026-07-19",
-      "description": "Mid-year school holidays (approximately two weeks). Exact dates are gazetted annually by the Ministry of Education — check minedu.govt.nz for confirmed dates."
+      "type": "school",
+      "description": "School holidays after Term 2, from the Ministry of Education term dates."
     },
     {
       "id": "school-t3-2026",
       "name": "School Holidays — Term 3 Break",
       "date": "2026-09-26",
-      "type": "school",
       "rangeEnd": "2026-10-11",
-      "description": "End-of-Term 3 school holidays (approximately two weeks). Exact dates are gazetted annually by the Ministry of Education — check minedu.govt.nz for confirmed dates."
+      "type": "school",
+      "description": "School holidays after Term 3, from the Ministry of Education term dates."
     },
     {
       "id": "school-t4-2026",
       "name": "School Holidays — Summer Break",
       "date": "2026-12-19",
-      "type": "school",
       "rangeEnd": "2026-12-31",
-      "description": "End-of-year / summer school holidays starting mid-December and continuing into late January of the following year. Exact dates are gazetted annually by the Ministry of Education."
+      "type": "school",
+      "description": "Summer school holidays start no later than this date and run 5–6 weeks into the next year (each school sets its own closing day). Source: Ministry of Education."
     }
   ]
 }

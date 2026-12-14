@@ -84,8 +84,11 @@ const nearestMonday = (date: Date): Date => {
  * Term 4 ends "no later than" a Friday, so the summer break starts the next Saturday at the latest.
  * Summer is cut at 31 December because each calendar year is loaded separately.
  */
-export const NZ_SCHOOL_BREAKS: Record<number, Record<'t1' | 't2' | 't3' | 't4', [string, string]>> = {
+export const NZ_SCHOOL_BREAKS: Record<number, Record<'t0' | 't1' | 't2' | 't3' | 't4', [string, string]> & { window?: [string, string] }> = {
   2026: {
+    // January end of the 2025–26 summer: Term 1 starts between Mon 26 Jan and Mon 9 Feb (school's choice)
+    t0: ['2026-01-01', '2026-01-25'],
+    window: ['2026-01-26', '2026-02-08'],
     t1: ['2026-04-03', '2026-04-19'],
     t2: ['2026-07-04', '2026-07-19'],
     t3: ['2026-09-26', '2026-10-11'],
@@ -316,6 +319,11 @@ export const getHolidaysForYear = (year: number): Holiday[] => {
 
   const schoolBreaks = [
     {
+      id: `school-t0-${year}`, name: "School Holidays — Summer Break (continued)",
+      start: new Date(year, 0, 1), end: known ? local(known.t0[1]) : new Date(year, 0, 27),
+      description: "Summer school holidays continue until Term 1 starts (each school opens on its own day within a Ministry of Education window). Approximate end date.",
+    },
+    {
       id: `school-t1-${year}`, name: "School Holidays — Term 1 Break",
       start: t1Start, end: t1End,
       description: "End-of-Term 1 school holidays (approximately two weeks). Exact dates are gazetted annually by the Ministry of Education — check education.govt.nz for confirmed dates.",
@@ -336,6 +344,15 @@ export const getHolidaysForYear = (year: number): Holiday[] => {
       description: "End-of-year / summer school holidays starting mid-December and continuing into late January of the following year. Exact dates are gazetted annually by the Ministry of Education.",
     },
   ];
+
+  if (known?.window) {
+    holidays.push({
+      id: `school-t1-window-${year}`, name: "School Holidays — Term 1 Start Window",
+      date: local(known.window[0]), rangeEnd: local(known.window[1]),
+      type: HolidayType.School, isWindow: true, verified: true,
+      description: `Each school chooses its own Term 1 opening day in this window. Some schools have started and others are still on holiday — check your school's dates. Source: Ministry of Education.`,
+    });
+  }
 
   schoolBreaks.forEach(b => {
     holidays.push({
