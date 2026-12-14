@@ -1,0 +1,869 @@
+{
+  "country": "au",
+  "year": 2027,
+  "pulledAt": "2026-12-14T01:27:05.171Z",
+  "checkedAt": "2026-12-14T01:28:30.296Z",
+  "sources": [
+    "https://www.australia.com/en-nz/facts-and-planning/when-to-go/australian-public-holidays.html",
+    "https://education.nsw.gov.au/schooling/calendars/2027",
+    "https://education.qld.gov.au/about-us/calendar/term-dates",
+    "https://www.decyp.tas.gov.au/learning/term-dates/",
+    "https://www.education.sa.gov.au/parents-and-families/term-dates-south-australian-state-schools",
+    "https://www.education.wa.edu.au/future-term-dates",
+    "https://www.vic.gov.au/school-term-dates-and-holidays-victoria"
+  ],
+  "sections": {
+    "public": {
+      "status": "official",
+      "sources": [
+        "https://www.australia.com/en-nz/facts-and-planning/when-to-go/australian-public-holidays.html"
+      ]
+    },
+    "school": {
+      "status": "partial",
+      "sources": [
+        "https://education.nsw.gov.au/schooling/calendars/2027",
+        "https://education.qld.gov.au/about-us/calendar/term-dates",
+        "https://www.decyp.tas.gov.au/learning/term-dates/",
+        "https://www.education.sa.gov.au/parents-and-families/term-dates-south-australian-state-schools",
+        "https://www.education.wa.edu.au/future-term-dates",
+        "https://www.vic.gov.au/school-term-dates-and-holidays-victoria"
+      ]
+    }
+  },
+  "holidays": [
+    {
+      "id": "au-new-year-s-day-2027-01-01",
+      "name": "New Year's Day",
+      "date": "2027-01-01",
+      "type": "public",
+      "description": "The first day of the new calendar year, observed nationally across all Australian states and territories."
+    },
+    {
+      "id": "au-australia-day-2027-01-26",
+      "name": "Australia Day",
+      "date": "2027-01-26",
+      "type": "public",
+      "description": "Australia's national day, marking the arrival of the First Fleet at Port Jackson on 26 January 1788. It is a day of national celebration and also a time of reflection for First Nations peoples, who often call it Invasion Day or Survival Day."
+    },
+    {
+      "id": "au-good-friday-2027-03-26",
+      "name": "Good Friday",
+      "date": "2027-03-26",
+      "type": "public",
+      "description": "Christian observance commemorating the crucifixion of Jesus Christ. One of the most restricted trading days in Australia, with most businesses closed."
+    },
+    {
+      "id": "au-easter-saturday-2027-03-27",
+      "name": "Easter Saturday",
+      "date": "2027-03-27",
+      "type": "regional",
+      "stateIds": [
+        "act",
+        "nsw",
+        "nt",
+        "qld",
+        "sa",
+        "vic"
+      ],
+      "statesEstimated": true,
+      "description": "The day between Good Friday and Easter Sunday. Observed as a public holiday in ACT, NSW, NT, QLD, SA, and VIC. Tasmania observes Easter Tuesday instead. Western Australia does not observe Easter Saturday."
+    },
+    {
+      "id": "au-easter-sunday-2027-03-28",
+      "name": "Easter Sunday",
+      "date": "2027-03-28",
+      "type": "regional",
+      "stateIds": [
+        "act",
+        "nsw",
+        "qld",
+        "vic"
+      ],
+      "statesEstimated": true,
+      "description": "Christian celebration of the resurrection of Jesus Christ. Observed as a public holiday in ACT, NSW, QLD, and VIC. NT, SA, TAS, and WA do not observe Easter Sunday as a public holiday."
+    },
+    {
+      "id": "au-easter-monday-2027-03-29",
+      "name": "Easter Monday",
+      "date": "2027-03-29",
+      "type": "public",
+      "description": "The day after Easter Sunday, marking the end of the Easter long weekend. Observed nationally."
+    },
+    {
+      "id": "au-anzac-day-2027-04-25",
+      "name": "ANZAC Day",
+      "date": "2027-04-25",
+      "type": "public",
+      "description": "Australia's most solemn national day, honouring those who served and died in wars. Named after the Australian and New Zealand Army Corps (ANZAC) who landed at Gallipoli on 25 April 1915. Observed on 25 April regardless of the day of the week."
+    },
+    {
+      "id": "au-anzac-day-observed-2027-04-26",
+      "name": "Anzac Day observed",
+      "date": "2027-04-26",
+      "type": "regional",
+      "stateIds": [
+        "act",
+        "nsw",
+        "nt",
+        "qld",
+        "sa",
+        "tas",
+        "wa"
+      ],
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-christmas-day-2027-12-25",
+      "name": "Christmas Day",
+      "date": "2027-12-25",
+      "type": "public",
+      "description": "Christian celebration of the birth of Jesus Christ. A major national holiday when businesses close and families gather."
+    },
+    {
+      "id": "au-boxing-day-2027-12-26",
+      "name": "Boxing Day",
+      "date": "2027-12-26",
+      "type": "regional",
+      "stateIds": [
+        "act",
+        "nsw",
+        "qld",
+        "vic",
+        "wa"
+      ],
+      "statesEstimated": true,
+      "description": "The day after Christmas, known as Proclamation Day in South Australia. Traditionally a day for giving to those less fortunate; now a popular day for summer sport and retail sales."
+    },
+    {
+      "id": "au-christmas-day-observed-2027-12-27",
+      "name": "Christmas Day observed",
+      "date": "2027-12-27",
+      "type": "public",
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-boxing-day-observed-2027-12-28",
+      "name": "Boxing Day observed",
+      "date": "2027-12-28",
+      "type": "public",
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-canberra-day-2027-03-08",
+      "name": "Canberra Day",
+      "date": "2027-03-08",
+      "type": "regional",
+      "stateIds": [
+        "act"
+      ],
+      "description": "Celebrates the founding of Australia's capital city, Canberra, established as the national capital on 12 March 1913. Observed on the second Monday in March."
+    },
+    {
+      "id": "au-reconciliation-day-2027-05-31",
+      "name": "Reconciliation Day",
+      "date": "2027-05-31",
+      "type": "regional",
+      "stateIds": [
+        "act"
+      ],
+      "description": "Observed on the Monday on or after 27 May (National Sorry Day), marking a commitment to reconciliation between Aboriginal and Torres Strait Islander peoples and non-Indigenous Australians. ACT was the first jurisdiction to establish this as a public holiday (2018)."
+    },
+    {
+      "id": "au-king-s-birthday-2027-06-14",
+      "name": "King's Birthday",
+      "date": "2027-06-14",
+      "type": "regional",
+      "stateIds": [
+        "act",
+        "nsw",
+        "nt",
+        "sa",
+        "tas",
+        "vic"
+      ],
+      "description": "Western Australia observes the King's Birthday on the fourth Monday of September — uniquely later than all other states, which observe it in June."
+    },
+    {
+      "id": "au-labour-day-2027-10-04",
+      "name": "Labour Day",
+      "date": "2027-10-04",
+      "type": "regional",
+      "stateIds": [
+        "act",
+        "nsw",
+        "sa"
+      ],
+      "description": "Commemorates the workers' rights movement. Western Australia observes Labour Day on the first Monday in March."
+    },
+    {
+      "id": "au-may-day-2027-05-03",
+      "name": "May Day",
+      "date": "2027-05-03",
+      "type": "regional",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "The NT's name for its Labour Day equivalent, observed on the first Monday in May. Queensland observes the same date as 'Labour Day'. Known as May Day in the Northern Territory per official NT government proclamation."
+    },
+    {
+      "id": "au-picnic-day-2027-08-02",
+      "name": "Picnic Day",
+      "date": "2027-08-02",
+      "type": "regional",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "A uniquely Northern Territory holiday, celebrated on the first Monday in August. Historically a day for community picnics and outdoor events, now a general public holiday."
+    },
+    {
+      "id": "au-labour-day-2027-05-03",
+      "name": "Labour Day",
+      "date": "2027-05-03",
+      "type": "regional",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "Commemorates the workers' rights movement. Western Australia observes Labour Day on the first Monday in March."
+    },
+    {
+      "id": "au-royal-queensland-show-2027-08-11",
+      "name": "Royal Queensland Show",
+      "date": "2027-08-11",
+      "type": "regional",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "Popularly known as the 'Ekka', the Royal Queensland Show is Brisbane's largest annual event (an agricultural and amusements show). The show day is a public holiday for Brisbane and surrounding areas only."
+    },
+    {
+      "id": "au-king-s-birthday-2027-10-04",
+      "name": "King's Birthday",
+      "date": "2027-10-04",
+      "type": "regional",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "Western Australia observes the King's Birthday on the fourth Monday of September — uniquely later than all other states, which observe it in June."
+    },
+    {
+      "id": "au-adelaide-cup-day-2027-03-08",
+      "name": "Adelaide Cup Day",
+      "date": "2027-03-08",
+      "type": "regional",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "Originally marking the Adelaide Cup horse race, this South Australian public holiday is now held on the second Monday in March. The Cup itself moved to a different date but the holiday remains."
+    },
+    {
+      "id": "au-devonport-cup-2027-01-06",
+      "name": "Devonport Cup",
+      "date": "2027-01-06",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-royal-hobart-regatta-2027-02-08",
+      "name": "Royal Hobart Regatta",
+      "date": "2027-02-08",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-launceston-cup-2027-02-24",
+      "name": "Launceston Cup",
+      "date": "2027-02-24",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-king-island-show-2027-03-02",
+      "name": "King Island Show",
+      "date": "2027-03-02",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Regional public holiday for King Island, Tasmania, held on the first Tuesday in March for the King Island Agricultural Show. Regional observance only."
+    },
+    {
+      "id": "au-eight-hours-day-2027-03-08",
+      "name": "Eight Hours Day",
+      "date": "2027-03-08",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Tasmania's Labour Day equivalent, commemorating the successful campaign for the 8-hour working day. Tasmanian stonemasons were among the first workers in the world to win the 8-hour day (1856)."
+    },
+    {
+      "id": "au-easter-tuesday-2027-03-30",
+      "name": "Easter Tuesday",
+      "date": "2027-03-30",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "A Tasmania-specific public holiday observed on the Tuesday after Easter Sunday, extending the Easter break to five days. It is unique to the Tasmanian public service and some industries."
+    },
+    {
+      "id": "au-agfest-2027-05-07",
+      "name": "AGFEST",
+      "date": "2027-05-07",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-burnie-show-2027-10-01",
+      "name": "Burnie Show",
+      "date": "2027-10-01",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-royal-launceston-show-2027-10-07",
+      "name": "Royal Launceston Show",
+      "date": "2027-10-07",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-flinders-island-show-2027-10-15",
+      "name": "Flinders Island Show",
+      "date": "2027-10-15",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-royal-hobart-show-2027-10-21",
+      "name": "Royal Hobart Show",
+      "date": "2027-10-21",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-recreation-day-2027-11-01",
+      "name": "Recreation Day",
+      "date": "2027-11-01",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Observed on the first Monday in November in northern Tasmania only (Hobart observes the Royal Hobart Show holiday instead). It's a general recreation and leisure day."
+    },
+    {
+      "id": "au-devonport-show-2027-11-26",
+      "name": "Devonport Show",
+      "date": "2027-11-26",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Date from australia.com."
+    },
+    {
+      "id": "au-labour-day-2027-03-08",
+      "name": "Labour Day",
+      "date": "2027-03-08",
+      "type": "regional",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "Commemorates the workers' rights movement. Western Australia observes Labour Day on the first Monday in March."
+    },
+    {
+      "id": "au-melbourne-cup-day-2027-11-02",
+      "name": "Melbourne Cup Day",
+      "date": "2027-11-02",
+      "type": "regional",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "The Melbourne Cup — 'the race that stops a nation' — is run on the first Tuesday in November. The day is a public holiday for metropolitan Melbourne and some regional areas in Victoria."
+    },
+    {
+      "id": "au-labour-day-2027-03-01",
+      "name": "Labour Day",
+      "date": "2027-03-01",
+      "type": "regional",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "Commemorates the workers' rights movement. Western Australia observes Labour Day on the first Monday in March."
+    },
+    {
+      "id": "au-western-australia-day-2027-06-07",
+      "name": "Western Australia Day",
+      "date": "2027-06-07",
+      "type": "regional",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "Celebrates the establishment of Western Australia as a British colony on 1 June 1829, when Captain James Stirling proclaimed the Swan River Colony. Observed on the first Monday in June."
+    },
+    {
+      "id": "au-king-s-birthday-2027-09-27",
+      "name": "King's Birthday",
+      "date": "2027-09-27",
+      "type": "regional",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "Western Australia observes the King's Birthday on the fourth Monday of September — uniquely later than all other states, which observe it in June."
+    },
+    {
+      "id": "au-xmaseve-2027",
+      "name": "Christmas Eve (part-day)",
+      "date": "2027-12-24",
+      "type": "regional",
+      "stateIds": [
+        "nt",
+        "qld",
+        "sa"
+      ],
+      "description": "Part-day public holiday on Christmas Eve, observed in NT (from 7 pm), QLD (from 6 pm), and SA (from 7 pm). Employees working after the nominated time are entitled to public holiday pay rates. Source: fairwork.gov.au.",
+      "estimated": true
+    },
+    {
+      "id": "au-nyeve-2027",
+      "name": "New Year's Eve (part-day)",
+      "date": "2027-12-31",
+      "type": "regional",
+      "stateIds": [
+        "nt",
+        "sa"
+      ],
+      "description": "Part-day public holiday on New Year's Eve, observed in NT and SA from 7 pm to midnight. Employees working after 7 pm are entitled to public holiday pay rates. Source: fairwork.gov.au.",
+      "estimated": true
+    },
+    {
+      "id": "au-nsw-bank-2027",
+      "name": "Bank Holiday",
+      "date": "2027-08-02",
+      "type": "regional",
+      "stateIds": [
+        "nsw"
+      ],
+      "description": "A bank and public service holiday observed on the first Monday in August in New South Wales. Most banks and some businesses close.",
+      "estimated": true
+    },
+    {
+      "id": "au-sa-adelaideshow-2027",
+      "name": "Royal Adelaide Show",
+      "date": "2027-09-08",
+      "type": "regional",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "Public holiday for the greater Adelaide metropolitan area for the Royal Adelaide Show, one of Australia's largest agricultural and community shows. Held annually in early September; the Show Day falls on the Wednesday during the show week.",
+      "estimated": true
+    },
+    {
+      "id": "au-tas-melbcup-2027",
+      "name": "Melbourne Cup Day",
+      "date": "2027-11-02",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "The Melbourne Cup — 'the race that stops a nation' — is run on the first Tuesday in November. The day is a public holiday for metropolitan Melbourne and some regional areas in Victoria.",
+      "estimated": true
+    },
+    {
+      "id": "au-vic-aflgf-2027",
+      "name": "AFL Grand Final Friday",
+      "date": "2027-09-24",
+      "type": "regional",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "A public holiday for metropolitan Melbourne (and many regional VIC areas) on the Friday before the AFL Grand Final. Introduced as a permanent public holiday in Victoria in 2015. The Grand Final is traditionally held on the last Saturday of September at the Melbourne Cricket Ground.",
+      "estimated": true
+    },
+    {
+      "id": "au-t1-act-2027",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2027-03-19",
+      "type": "school",
+      "rangeEnd": "2027-04-01",
+      "stateIds": [
+        "act"
+      ],
+      "description": "Western Australia approximate Term 1 break (around Easter). Approximate dates — verify at the Western Australia education department website.",
+      "estimated": true
+    },
+    {
+      "id": "au-t2-act-2027",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2027-06-27",
+      "type": "school",
+      "rangeEnd": "2027-07-12",
+      "stateIds": [
+        "act"
+      ],
+      "description": "Western Australia approximate mid-year break. Approximate dates — verify at the Western Australia education department website.",
+      "estimated": true
+    },
+    {
+      "id": "au-t3-act-2027",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2027-09-19",
+      "type": "school",
+      "rangeEnd": "2027-10-04",
+      "stateIds": [
+        "act"
+      ],
+      "description": "Western Australia approximate Term 3 break. Approximate dates — verify at the Western Australia education department website.",
+      "estimated": true
+    },
+    {
+      "id": "au-t4-act-2027",
+      "name": "School Holidays — Summer Break",
+      "date": "2027-12-17",
+      "type": "school",
+      "rangeEnd": "2027-12-31",
+      "stateIds": [
+        "act"
+      ],
+      "description": "Western Australia approximate summer break. Approximate dates — verify at the Western Australia education department website.",
+      "estimated": true
+    },
+    {
+      "id": "au-t1-nsw-2027",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2027-04-10",
+      "rangeEnd": "2027-04-28",
+      "type": "school",
+      "stateIds": [
+        "nsw"
+      ],
+      "description": "NSW school holidays between Term 1 and Term 2, from the term dates on education.nsw.gov.au."
+    },
+    {
+      "id": "au-t2-nsw-2027",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2027-07-03",
+      "rangeEnd": "2027-07-19",
+      "type": "school",
+      "stateIds": [
+        "nsw"
+      ],
+      "description": "NSW school holidays between Term 2 and Term 3, from the term dates on education.nsw.gov.au."
+    },
+    {
+      "id": "au-t3-nsw-2027",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2027-09-25",
+      "rangeEnd": "2027-10-10",
+      "type": "school",
+      "stateIds": [
+        "nsw"
+      ],
+      "description": "NSW school holidays between Term 3 and Term 4, from the term dates on education.nsw.gov.au."
+    },
+    {
+      "id": "au-t4-nsw-2027",
+      "name": "School Holidays — Summer Break",
+      "date": "2027-12-18",
+      "rangeEnd": "2027-12-31",
+      "type": "school",
+      "stateIds": [
+        "nsw"
+      ],
+      "description": "NSW summer school holidays after Term 4, from the term dates on education.nsw.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t1-nt-2027",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2027-03-19",
+      "type": "school",
+      "rangeEnd": "2027-04-01",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "Western Australia approximate Term 1 break (around Easter). Approximate dates — verify at the Western Australia education department website.",
+      "estimated": true
+    },
+    {
+      "id": "au-t2-nt-2027",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2027-06-27",
+      "type": "school",
+      "rangeEnd": "2027-07-12",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "Western Australia approximate mid-year break. Approximate dates — verify at the Western Australia education department website.",
+      "estimated": true
+    },
+    {
+      "id": "au-t3-nt-2027",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2027-09-19",
+      "type": "school",
+      "rangeEnd": "2027-10-04",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "Western Australia approximate Term 3 break. Approximate dates — verify at the Western Australia education department website.",
+      "estimated": true
+    },
+    {
+      "id": "au-t4-nt-2027",
+      "name": "School Holidays — Summer Break",
+      "date": "2027-12-17",
+      "type": "school",
+      "rangeEnd": "2027-12-31",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "Western Australia approximate summer break. Approximate dates — verify at the Western Australia education department website.",
+      "estimated": true
+    },
+    {
+      "id": "au-t1-qld-2027",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2027-03-26",
+      "rangeEnd": "2027-04-11",
+      "type": "school",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "Queensland school holidays between Term 1 and Term 2, from the term dates on education.qld.gov.au."
+    },
+    {
+      "id": "au-t2-qld-2027",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2027-06-26",
+      "rangeEnd": "2027-07-11",
+      "type": "school",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "Queensland school holidays between Term 2 and Term 3, from the term dates on education.qld.gov.au."
+    },
+    {
+      "id": "au-t3-qld-2027",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2027-09-18",
+      "rangeEnd": "2027-10-04",
+      "type": "school",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "Queensland school holidays between Term 3 and Term 4, from the term dates on education.qld.gov.au."
+    },
+    {
+      "id": "au-t4-qld-2027",
+      "name": "School Holidays — Summer Break",
+      "date": "2027-12-11",
+      "rangeEnd": "2027-12-31",
+      "type": "school",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "Queensland summer school holidays after Term 4, from the term dates on education.qld.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t1-sa-2027",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2027-04-10",
+      "rangeEnd": "2027-04-25",
+      "type": "school",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "South Australia school holidays between Term 1 and Term 2, from the term dates on education.sa.gov.au."
+    },
+    {
+      "id": "au-t2-sa-2027",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2027-07-03",
+      "rangeEnd": "2027-07-18",
+      "type": "school",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "South Australia school holidays between Term 2 and Term 3, from the term dates on education.sa.gov.au."
+    },
+    {
+      "id": "au-t3-sa-2027",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2027-09-25",
+      "rangeEnd": "2027-10-10",
+      "type": "school",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "South Australia school holidays between Term 3 and Term 4, from the term dates on education.sa.gov.au."
+    },
+    {
+      "id": "au-t4-sa-2027",
+      "name": "School Holidays — Summer Break",
+      "date": "2027-12-11",
+      "rangeEnd": "2027-12-31",
+      "type": "school",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "South Australia summer school holidays after Term 4, from the term dates on education.sa.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t1-tas-2027",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2027-04-10",
+      "rangeEnd": "2027-04-25",
+      "type": "school",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Tasmania school holidays between Term 1 and Term 2, from the term dates on decyp.tas.gov.au."
+    },
+    {
+      "id": "au-t2-tas-2027",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2027-07-03",
+      "rangeEnd": "2027-07-18",
+      "type": "school",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Tasmania school holidays between Term 2 and Term 3, from the term dates on decyp.tas.gov.au."
+    },
+    {
+      "id": "au-t3-tas-2027",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2027-09-25",
+      "rangeEnd": "2027-10-10",
+      "type": "school",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Tasmania school holidays between Term 3 and Term 4, from the term dates on decyp.tas.gov.au."
+    },
+    {
+      "id": "au-t4-tas-2027",
+      "name": "School Holidays — Summer Break",
+      "date": "2027-12-17",
+      "rangeEnd": "2027-12-31",
+      "type": "school",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Tasmania summer school holidays after Term 4, from the term dates on decyp.tas.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t1-vic-2027",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2027-03-26",
+      "rangeEnd": "2027-04-11",
+      "type": "school",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "Victoria school holidays between Term 1 and Term 2, from the term dates on vic.gov.au."
+    },
+    {
+      "id": "au-t2-vic-2027",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2027-06-26",
+      "rangeEnd": "2027-07-11",
+      "type": "school",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "Victoria school holidays between Term 2 and Term 3, from the term dates on vic.gov.au."
+    },
+    {
+      "id": "au-t3-vic-2027",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2027-09-18",
+      "rangeEnd": "2027-10-03",
+      "type": "school",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "Victoria school holidays between Term 3 and Term 4, from the term dates on vic.gov.au."
+    },
+    {
+      "id": "au-t4-vic-2027",
+      "name": "School Holidays — Summer Break",
+      "date": "2027-12-18",
+      "rangeEnd": "2027-12-31",
+      "type": "school",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "Victoria summer school holidays after Term 4, from the term dates on vic.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t1-wa-2027",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2027-04-10",
+      "rangeEnd": "2027-04-26",
+      "type": "school",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "WA school holidays between Term 1 and Term 2, from the term dates on education.wa.edu.au."
+    },
+    {
+      "id": "au-t2-wa-2027",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2027-07-03",
+      "rangeEnd": "2027-07-18",
+      "type": "school",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "WA school holidays between Term 2 and Term 3, from the term dates on education.wa.edu.au."
+    },
+    {
+      "id": "au-t3-wa-2027",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2027-09-25",
+      "rangeEnd": "2027-10-10",
+      "type": "school",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "WA school holidays between Term 3 and Term 4, from the term dates on education.wa.edu.au."
+    },
+    {
+      "id": "au-t4-wa-2027",
+      "name": "School Holidays — Summer Break",
+      "date": "2027-12-17",
+      "rangeEnd": "2027-12-31",
+      "type": "school",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "WA summer school holidays after Term 4, from the term dates on education.wa.edu.au. Continues into the next year."
+    }
+  ]
+}

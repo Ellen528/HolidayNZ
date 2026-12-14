@@ -1,0 +1,984 @@
+{
+  "country": "au",
+  "year": 2026,
+  "pulledAt": "2026-12-14T01:28:29.875Z",
+  "checkedAt": "2026-12-14T01:28:29.875Z",
+  "sources": [
+    "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays",
+    "https://education.nsw.gov.au/schooling/calendars/2026",
+    "https://www.data.act.gov.au/resource/4kcq-44ad.json?$select=date,term_information_holiday&$order=date&$limit=1000",
+    "https://www.decyp.tas.gov.au/learning/term-dates/",
+    "https://www.education.sa.gov.au/parents-and-families/term-dates-south-australian-state-schools",
+    "https://www.education.wa.edu.au/future-term-dates",
+    "https://www.vic.gov.au/school-term-dates-and-holidays-victoria"
+  ],
+  "sections": {
+    "public": {
+      "status": "official",
+      "sources": [
+        "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+      ]
+    },
+    "school": {
+      "status": "partial",
+      "sources": [
+        "https://education.nsw.gov.au/schooling/calendars/2026",
+        "https://www.data.act.gov.au/resource/4kcq-44ad.json?$select=date,term_information_holiday&$order=date&$limit=1000",
+        "https://www.decyp.tas.gov.au/learning/term-dates/",
+        "https://www.education.sa.gov.au/parents-and-families/term-dates-south-australian-state-schools",
+        "https://www.education.wa.edu.au/future-term-dates",
+        "https://www.vic.gov.au/school-term-dates-and-holidays-victoria"
+      ]
+    }
+  },
+  "holidays": [
+    {
+      "id": "au-new-year-s-day-2026-01-01",
+      "name": "New Year's Day",
+      "date": "2026-01-01",
+      "type": "public",
+      "description": "The first day of the new calendar year, observed nationally across all Australian states and territories."
+    },
+    {
+      "id": "au-australia-day-2026-01-26",
+      "name": "Australia Day",
+      "date": "2026-01-26",
+      "type": "public",
+      "description": "Australia's national day, marking the arrival of the First Fleet at Port Jackson on 26 January 1788. It is a day of national celebration and also a time of reflection for First Nations peoples, who often call it Invasion Day or Survival Day."
+    },
+    {
+      "id": "au-canberra-day-2026-03-09",
+      "name": "Canberra Day",
+      "date": "2026-03-09",
+      "type": "regional",
+      "description": "Celebrates the founding of Australia's capital city, Canberra, established as the national capital on 12 March 1913. Observed on the second Monday in March.",
+      "stateIds": [
+        "act"
+      ]
+    },
+    {
+      "id": "au-good-friday-2026-04-03",
+      "name": "Good Friday",
+      "date": "2026-04-03",
+      "type": "public",
+      "description": "Christian observance commemorating the crucifixion of Jesus Christ. One of the most restricted trading days in Australia, with most businesses closed."
+    },
+    {
+      "id": "au-easter-saturday-the-day-after-good-friday-2026-04-04",
+      "name": "Easter Saturday – the day after Good Friday",
+      "date": "2026-04-04",
+      "type": "regional",
+      "description": "Date from fairwork.gov.au for 2026.",
+      "stateIds": [
+        "act"
+      ]
+    },
+    {
+      "id": "au-easter-sunday-2026-04-05",
+      "name": "Easter Sunday",
+      "date": "2026-04-05",
+      "type": "regional",
+      "description": "Christian celebration of the resurrection of Jesus Christ. Observed as a public holiday in ACT, NSW, QLD, and VIC. NT, SA, TAS, and WA do not observe Easter Sunday as a public holiday.",
+      "stateIds": [
+        "act",
+        "nsw",
+        "nt",
+        "qld",
+        "sa",
+        "vic",
+        "wa"
+      ]
+    },
+    {
+      "id": "au-easter-monday-2026-04-06",
+      "name": "Easter Monday",
+      "date": "2026-04-06",
+      "type": "public",
+      "description": "The day after Easter Sunday, marking the end of the Easter long weekend. Observed nationally."
+    },
+    {
+      "id": "au-anzac-day-2026-04-25",
+      "name": "ANZAC Day",
+      "date": "2026-04-25",
+      "type": "public",
+      "description": "Australia's most solemn national day, honouring those who served and died in wars. Named after the Australian and New Zealand Army Corps (ANZAC) who landed at Gallipoli on 25 April 1915. Observed on 25 April regardless of the day of the week."
+    },
+    {
+      "id": "au-additional-public-holiday-for-anzac-day-2026-04-27",
+      "name": "Additional public holiday for Anzac Day",
+      "date": "2026-04-27",
+      "type": "regional",
+      "description": "Date from fairwork.gov.au for 2026.",
+      "stateIds": [
+        "act",
+        "nsw",
+        "wa"
+      ]
+    },
+    {
+      "id": "au-reconciliation-day-2026-06-01",
+      "name": "Reconciliation Day",
+      "date": "2026-06-01",
+      "type": "regional",
+      "description": "Observed on the Monday on or after 27 May (National Sorry Day), marking a commitment to reconciliation between Aboriginal and Torres Strait Islander peoples and non-Indigenous Australians. ACT was the first jurisdiction to establish this as a public holiday (2018).",
+      "stateIds": [
+        "act"
+      ]
+    },
+    {
+      "id": "au-king-s-birthday-2026-06-08",
+      "name": "King's Birthday",
+      "date": "2026-06-08",
+      "type": "regional",
+      "description": "Western Australia observes the King's Birthday on the fourth Monday of September — uniquely later than all other states, which observe it in June.",
+      "stateIds": [
+        "act",
+        "nsw",
+        "nt",
+        "sa",
+        "tas",
+        "vic"
+      ]
+    },
+    {
+      "id": "au-labour-day-2026-10-05",
+      "name": "Labour Day",
+      "date": "2026-10-05",
+      "type": "regional",
+      "description": "Commemorates the workers' rights movement. Western Australia observes Labour Day on the first Monday in March.",
+      "stateIds": [
+        "act",
+        "nsw",
+        "sa"
+      ]
+    },
+    {
+      "id": "au-christmas-day-2026-12-25",
+      "name": "Christmas Day",
+      "date": "2026-12-25",
+      "type": "public",
+      "description": "Christian celebration of the birth of Jesus Christ. A major national holiday when businesses close and families gather."
+    },
+    {
+      "id": "au-boxing-day-2026-12-26",
+      "name": "Boxing Day",
+      "date": "2026-12-26",
+      "type": "regional",
+      "description": "The day after Christmas, known as Proclamation Day in South Australia. Traditionally a day for giving to those less fortunate; now a popular day for summer sport and retail sales.",
+      "stateIds": [
+        "act",
+        "nsw",
+        "nt",
+        "qld",
+        "vic",
+        "wa"
+      ]
+    },
+    {
+      "id": "au-additional-public-holiday-for-boxing-day-2026-12-28",
+      "name": "Additional public holiday for Boxing Day",
+      "date": "2026-12-28",
+      "type": "regional",
+      "description": "Date from fairwork.gov.au for 2026.",
+      "stateIds": [
+        "act",
+        "nsw",
+        "nt",
+        "qld",
+        "vic",
+        "wa"
+      ]
+    },
+    {
+      "id": "au-easter-saturday-2026-04-04",
+      "name": "Easter Saturday",
+      "date": "2026-04-04",
+      "type": "regional",
+      "description": "The day between Good Friday and Easter Sunday. Observed as a public holiday in ACT, NSW, NT, QLD, SA, and VIC. Tasmania observes Easter Tuesday instead. Western Australia does not observe Easter Saturday.",
+      "stateIds": [
+        "nsw",
+        "nt",
+        "sa"
+      ]
+    },
+    {
+      "id": "au-may-day-2026-05-04",
+      "name": "May Day",
+      "date": "2026-05-04",
+      "type": "regional",
+      "description": "The NT's name for its Labour Day equivalent, observed on the first Monday in May. Queensland observes the same date as 'Labour Day'. Known as May Day in the Northern Territory per official NT government proclamation.",
+      "stateIds": [
+        "nt"
+      ]
+    },
+    {
+      "id": "au-picnic-day-2026-08-03",
+      "name": "Picnic Day",
+      "date": "2026-08-03",
+      "type": "regional",
+      "description": "A uniquely Northern Territory holiday, celebrated on the first Monday in August. Historically a day for community picnics and outdoor events, now a general public holiday.",
+      "stateIds": [
+        "nt"
+      ]
+    },
+    {
+      "id": "au-christmas-eve-2026-12-24",
+      "name": "Christmas Eve",
+      "date": "2026-12-24",
+      "type": "regional",
+      "description": "Date from fairwork.gov.au for 2026.",
+      "stateIds": [
+        "nt",
+        "qld",
+        "sa"
+      ]
+    },
+    {
+      "id": "au-new-year-s-eve-2026-12-31",
+      "name": "New Year's Eve",
+      "date": "2026-12-31",
+      "type": "regional",
+      "description": "Date from fairwork.gov.au for 2026.",
+      "stateIds": [
+        "nt",
+        "sa"
+      ]
+    },
+    {
+      "id": "au-the-day-after-good-friday-2026-04-04",
+      "name": "The day after Good Friday",
+      "date": "2026-04-04",
+      "type": "regional",
+      "description": "Date from fairwork.gov.au for 2026.",
+      "stateIds": [
+        "qld"
+      ]
+    },
+    {
+      "id": "au-labour-day-2026-05-04",
+      "name": "Labour Day",
+      "date": "2026-05-04",
+      "type": "regional",
+      "description": "Commemorates the workers' rights movement. Western Australia observes Labour Day on the first Monday in March.",
+      "stateIds": [
+        "qld"
+      ]
+    },
+    {
+      "id": "au-royal-queensland-show-2026-08-12",
+      "name": "Royal Queensland Show",
+      "date": "2026-08-12",
+      "type": "regional",
+      "description": "Popularly known as the 'Ekka', the Royal Queensland Show is Brisbane's largest annual event (an agricultural and amusements show). The show day is a public holiday for Brisbane and surrounding areas only.",
+      "stateIds": [
+        "qld"
+      ]
+    },
+    {
+      "id": "au-king-s-birthday-2026-10-05",
+      "name": "King's Birthday",
+      "date": "2026-10-05",
+      "type": "regional",
+      "description": "Western Australia observes the King's Birthday on the fourth Monday of September — uniquely later than all other states, which observe it in June.",
+      "stateIds": [
+        "qld"
+      ]
+    },
+    {
+      "id": "au-adelaide-cup-day-2026-03-09",
+      "name": "Adelaide Cup Day",
+      "date": "2026-03-09",
+      "type": "regional",
+      "description": "Originally marking the Adelaide Cup horse race, this South Australian public holiday is now held on the second Monday in March. The Cup itself moved to a different date but the holiday remains.",
+      "stateIds": [
+        "sa"
+      ]
+    },
+    {
+      "id": "au-proclamation-day-holiday-2026-12-26",
+      "name": "Proclamation Day holiday",
+      "date": "2026-12-26",
+      "type": "regional",
+      "description": "Date from fairwork.gov.au for 2026.",
+      "stateIds": [
+        "sa"
+      ]
+    },
+    {
+      "id": "au-additional-public-holiday-for-proclamation-day-holiday-2026-12-28",
+      "name": "Additional public holiday for Proclamation Day holiday",
+      "date": "2026-12-28",
+      "type": "regional",
+      "description": "Date from fairwork.gov.au for 2026.",
+      "stateIds": [
+        "sa"
+      ]
+    },
+    {
+      "id": "au-royal-hobart-regatta-2026-02-09",
+      "name": "Royal Hobart Regatta",
+      "date": "2026-02-09",
+      "type": "regional",
+      "description": "Southern Tasmania public holiday for the Royal Hobart Regatta, the largest aquatic carnival in the Southern Hemisphere.",
+      "stateIds": [
+        "tas"
+      ]
+    },
+    {
+      "id": "au-eight-hours-day-2026-03-09",
+      "name": "Eight Hours Day",
+      "date": "2026-03-09",
+      "type": "regional",
+      "description": "Tasmania's Labour Day equivalent, commemorating the successful campaign for the 8-hour working day. Tasmanian stonemasons were among the first workers in the world to win the 8-hour day (1856).",
+      "stateIds": [
+        "tas"
+      ]
+    },
+    {
+      "id": "au-easter-tuesday-2026-04-07",
+      "name": "Easter Tuesday",
+      "date": "2026-04-07",
+      "type": "regional",
+      "description": "A Tasmania-specific public holiday observed on the Tuesday after Easter Sunday, extending the Easter break to five days. It is unique to the Tasmanian public service and some industries.",
+      "stateIds": [
+        "tas"
+      ]
+    },
+    {
+      "id": "au-royal-hobart-show-2026-10-22",
+      "name": "Royal Hobart Show",
+      "date": "2026-10-22",
+      "type": "regional",
+      "description": "Public holiday for the greater Hobart area for the Royal Hobart Show, the premier agricultural show in southern Tasmania.",
+      "stateIds": [
+        "tas"
+      ]
+    },
+    {
+      "id": "au-recreation-day-2026-11-02",
+      "name": "Recreation Day",
+      "date": "2026-11-02",
+      "type": "regional",
+      "description": "Observed on the first Monday in November in northern Tasmania only (Hobart observes the Royal Hobart Show holiday instead). It's a general recreation and leisure day.",
+      "stateIds": [
+        "tas"
+      ]
+    },
+    {
+      "id": "au-boxing-day-2026-12-28",
+      "name": "Boxing Day",
+      "date": "2026-12-28",
+      "type": "regional",
+      "description": "The day after Christmas, known as Proclamation Day in South Australia. Traditionally a day for giving to those less fortunate; now a popular day for summer sport and retail sales.",
+      "stateIds": [
+        "tas"
+      ]
+    },
+    {
+      "id": "au-labour-day-2026-03-09",
+      "name": "Labour Day",
+      "date": "2026-03-09",
+      "type": "regional",
+      "description": "Commemorates the workers' rights movement. Western Australia observes Labour Day on the first Monday in March.",
+      "stateIds": [
+        "vic"
+      ]
+    },
+    {
+      "id": "au-saturday-before-easter-sunday-2026-04-04",
+      "name": "Saturday before Easter Sunday",
+      "date": "2026-04-04",
+      "type": "regional",
+      "description": "Date from fairwork.gov.au for 2026.",
+      "stateIds": [
+        "vic"
+      ]
+    },
+    {
+      "id": "au-friday-before-the-afl-grand-final-2026-09-25",
+      "name": "Friday before the AFL Grand Final",
+      "date": "2026-09-25",
+      "type": "regional",
+      "description": "Date from fairwork.gov.au for 2026.",
+      "stateIds": [
+        "vic"
+      ]
+    },
+    {
+      "id": "au-melbourne-cup-2026-11-03",
+      "name": "Melbourne Cup",
+      "date": "2026-11-03",
+      "type": "regional",
+      "description": "Date from fairwork.gov.au for 2026.",
+      "stateIds": [
+        "vic"
+      ]
+    },
+    {
+      "id": "au-labour-day-2026-03-02",
+      "name": "Labour Day",
+      "date": "2026-03-02",
+      "type": "regional",
+      "description": "Commemorates the workers' rights movement. Western Australia observes Labour Day on the first Monday in March.",
+      "stateIds": [
+        "wa"
+      ]
+    },
+    {
+      "id": "au-western-australia-day-2026-06-01",
+      "name": "Western Australia Day",
+      "date": "2026-06-01",
+      "type": "regional",
+      "description": "Celebrates the establishment of Western Australia as a British colony on 1 June 1829, when Captain James Stirling proclaimed the Swan River Colony. Observed on the first Monday in June.",
+      "stateIds": [
+        "wa"
+      ]
+    },
+    {
+      "id": "au-king-s-birthday-2026-09-28",
+      "name": "King's Birthday",
+      "date": "2026-09-28",
+      "type": "regional",
+      "description": "Western Australia observes the King's Birthday on the fourth Monday of September — uniquely later than all other states, which observe it in June.",
+      "stateIds": [
+        "wa"
+      ]
+    },
+    {
+      "id": "au-nsw-bank-2026",
+      "name": "Bank Holiday",
+      "date": "2026-08-03",
+      "type": "regional",
+      "stateIds": [
+        "nsw"
+      ],
+      "description": "A bank and public service holiday observed on the first Monday in August in New South Wales. Most banks and some businesses close.",
+      "estimated": true
+    },
+    {
+      "id": "au-nt-alice-show-2026",
+      "name": "Alice Springs Show Day",
+      "date": "2026-07-03",
+      "type": "regional",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "The Alice Springs Show Day is a local public holiday for the Alice Springs area, held annually for the Alice Springs Royal Show.",
+      "estimated": true
+    },
+    {
+      "id": "au-nt-tennant-show-2026",
+      "name": "Tennant Creek Show Day",
+      "date": "2026-07-10",
+      "type": "regional",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "Local public holiday for the Tennant Creek area for the annual agricultural show.",
+      "estimated": true
+    },
+    {
+      "id": "au-nt-katherine-show-2026",
+      "name": "Katherine Show Day",
+      "date": "2026-07-17",
+      "type": "regional",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "Local public holiday for the Katherine area for the Katherine Show.",
+      "estimated": true
+    },
+    {
+      "id": "au-nt-darwin-show-2026",
+      "name": "Darwin Show Day",
+      "date": "2026-07-24",
+      "type": "regional",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "Local public holiday for the Darwin area for the Darwin Show, one of the largest annual events in the NT.",
+      "estimated": true
+    },
+    {
+      "id": "au-nt-borroloola-show-2026",
+      "name": "Borroloola Show Day",
+      "date": "2026-08-21",
+      "type": "regional",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "Local public holiday for the Borroloola area.",
+      "estimated": true
+    },
+    {
+      "id": "au-sa-adelaideshow-2026",
+      "name": "Royal Adelaide Show",
+      "date": "2026-09-09",
+      "type": "regional",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "Public holiday for the greater Adelaide metropolitan area for the Royal Adelaide Show, one of Australia's largest agricultural and community shows. Held annually in early September; the Show Day falls on the Wednesday during the show week.",
+      "estimated": true
+    },
+    {
+      "id": "au-tas-kingisland-2026",
+      "name": "King Island Show",
+      "date": "2026-03-03",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Regional public holiday for King Island, Tasmania, held on the first Tuesday in March for the King Island Agricultural Show. Regional observance only.",
+      "estimated": true
+    },
+    {
+      "id": "au-tas-melbcup-2026",
+      "name": "Melbourne Cup Day",
+      "date": "2026-11-03",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "The Melbourne Cup — 'the race that stops a nation' — is run on the first Tuesday in November. The day is a public holiday for metropolitan Melbourne and some regional areas in Victoria.",
+      "estimated": true
+    },
+    {
+      "id": "au-tas-devonportcup-2026",
+      "name": "Devonport Cup",
+      "date": "2026-01-07",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Local holiday for the Devonport area for the annual Devonport Cup horse race.",
+      "estimated": true
+    },
+    {
+      "id": "au-tas-launcestoncup-2026",
+      "name": "Launceston Cup",
+      "date": "2026-02-25",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Local holiday for the Launceston area for the annual Launceston Cup horse race.",
+      "estimated": true
+    },
+    {
+      "id": "au-tas-agfest-2026",
+      "name": "AGFEST",
+      "date": "2026-05-08",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "AGFEST is Tasmania's premier agricultural and agribusiness field day. The associated public holiday applies to parts of northern Tasmania.",
+      "estimated": true
+    },
+    {
+      "id": "au-tas-burniesshow-2026",
+      "name": "Burnie Show",
+      "date": "2026-10-02",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Local holiday for the Burnie area for the annual agricultural show.",
+      "estimated": true
+    },
+    {
+      "id": "au-tas-launceston-show-2026",
+      "name": "Royal Launceston Show",
+      "date": "2026-10-08",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Local holiday for the Launceston area for the Royal Launceston Show.",
+      "estimated": true
+    },
+    {
+      "id": "au-tas-flinders-show-2026",
+      "name": "Flinders Island Show",
+      "date": "2026-10-16",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Local holiday for Flinders Island for the annual agricultural show.",
+      "estimated": true
+    },
+    {
+      "id": "au-tas-devonport-show-2026",
+      "name": "Devonport Show",
+      "date": "2026-11-27",
+      "type": "regional",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Local holiday for the Devonport area for the annual agricultural show.",
+      "estimated": true
+    },
+    {
+      "id": "au-t1-act-2026",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2026-04-03",
+      "rangeEnd": "2026-04-20",
+      "type": "school",
+      "stateIds": [
+        "act"
+      ],
+      "description": "ACT school holidays between Term 1 and Term 2, from the term dates on data.act.gov.au."
+    },
+    {
+      "id": "au-t2-act-2026",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2026-07-04",
+      "rangeEnd": "2026-07-20",
+      "type": "school",
+      "stateIds": [
+        "act"
+      ],
+      "description": "ACT school holidays between Term 2 and Term 3, from the term dates on data.act.gov.au."
+    },
+    {
+      "id": "au-t3-act-2026",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2026-09-26",
+      "rangeEnd": "2026-10-12",
+      "type": "school",
+      "stateIds": [
+        "act"
+      ],
+      "description": "ACT school holidays between Term 3 and Term 4, from the term dates on data.act.gov.au."
+    },
+    {
+      "id": "au-t4-act-2026",
+      "name": "School Holidays — Summer Break",
+      "date": "2026-12-19",
+      "rangeEnd": "2026-12-31",
+      "type": "school",
+      "stateIds": [
+        "act"
+      ],
+      "description": "ACT summer school holidays after Term 4, from the term dates on data.act.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t1-nsw-2026",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2026-04-03",
+      "rangeEnd": "2026-04-21",
+      "type": "school",
+      "stateIds": [
+        "nsw"
+      ],
+      "description": "NSW school holidays between Term 1 and Term 2, from the term dates on education.nsw.gov.au."
+    },
+    {
+      "id": "au-t2-nsw-2026",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2026-07-04",
+      "rangeEnd": "2026-07-20",
+      "type": "school",
+      "stateIds": [
+        "nsw"
+      ],
+      "description": "NSW school holidays between Term 2 and Term 3, from the term dates on education.nsw.gov.au."
+    },
+    {
+      "id": "au-t3-nsw-2026",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2026-09-26",
+      "rangeEnd": "2026-10-12",
+      "type": "school",
+      "stateIds": [
+        "nsw"
+      ],
+      "description": "NSW school holidays between Term 3 and Term 4, from the term dates on education.nsw.gov.au."
+    },
+    {
+      "id": "au-t4-nsw-2026",
+      "name": "School Holidays — Summer Break",
+      "date": "2026-12-18",
+      "rangeEnd": "2026-12-31",
+      "type": "school",
+      "stateIds": [
+        "nsw"
+      ],
+      "description": "NSW summer school holidays after Term 4, from the term dates on education.nsw.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t1-nt-2026",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2026-04-03",
+      "type": "school",
+      "rangeEnd": "2026-04-12",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "WA school holidays between Term 1 and Term 2, from the term dates on education.wa.edu.au.",
+      "estimated": true
+    },
+    {
+      "id": "au-t2-nt-2026",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2026-06-20",
+      "type": "school",
+      "rangeEnd": "2026-07-13",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "WA school holidays between Term 2 and Term 3, from the term dates on education.wa.edu.au.",
+      "estimated": true
+    },
+    {
+      "id": "au-t3-nt-2026",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2026-09-19",
+      "type": "school",
+      "rangeEnd": "2026-10-04",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "WA school holidays between Term 3 and Term 4, from the term dates on education.wa.edu.au.",
+      "estimated": true
+    },
+    {
+      "id": "au-t4-nt-2026",
+      "name": "School Holidays — Summer Break",
+      "date": "2026-12-12",
+      "type": "school",
+      "rangeEnd": "2026-12-31",
+      "stateIds": [
+        "nt"
+      ],
+      "description": "WA summer school holidays after Term 4, from the term dates on education.wa.edu.au. Continues into the next year.",
+      "estimated": true
+    },
+    {
+      "id": "au-t1-qld-2026",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2026-04-03",
+      "type": "school",
+      "rangeEnd": "2026-04-19",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "WA school holidays between Term 1 and Term 2, from the term dates on education.wa.edu.au.",
+      "estimated": true
+    },
+    {
+      "id": "au-t2-qld-2026",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2026-06-27",
+      "type": "school",
+      "rangeEnd": "2026-07-12",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "WA school holidays between Term 2 and Term 3, from the term dates on education.wa.edu.au.",
+      "estimated": true
+    },
+    {
+      "id": "au-t3-qld-2026",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2026-09-19",
+      "type": "school",
+      "rangeEnd": "2026-10-05",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "WA school holidays between Term 3 and Term 4, from the term dates on education.wa.edu.au.",
+      "estimated": true
+    },
+    {
+      "id": "au-t4-qld-2026",
+      "name": "School Holidays — Summer Break",
+      "date": "2026-12-12",
+      "type": "school",
+      "rangeEnd": "2026-12-31",
+      "stateIds": [
+        "qld"
+      ],
+      "description": "WA summer school holidays after Term 4, from the term dates on education.wa.edu.au. Continues into the next year.",
+      "estimated": true
+    },
+    {
+      "id": "au-t1-sa-2026",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2026-04-11",
+      "rangeEnd": "2026-04-26",
+      "type": "school",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "South Australia school holidays between Term 1 and Term 2, from the term dates on education.sa.gov.au."
+    },
+    {
+      "id": "au-t2-sa-2026",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2026-07-04",
+      "rangeEnd": "2026-07-19",
+      "type": "school",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "South Australia school holidays between Term 2 and Term 3, from the term dates on education.sa.gov.au."
+    },
+    {
+      "id": "au-t3-sa-2026",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2026-09-26",
+      "rangeEnd": "2026-10-11",
+      "type": "school",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "South Australia school holidays between Term 3 and Term 4, from the term dates on education.sa.gov.au."
+    },
+    {
+      "id": "au-t4-sa-2026",
+      "name": "School Holidays — Summer Break",
+      "date": "2026-12-12",
+      "rangeEnd": "2026-12-31",
+      "type": "school",
+      "stateIds": [
+        "sa"
+      ],
+      "description": "South Australia summer school holidays after Term 4, from the term dates on education.sa.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t1-tas-2026",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2026-04-18",
+      "rangeEnd": "2026-05-03",
+      "type": "school",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Tasmania school holidays between Term 1 and Term 2, from the term dates on decyp.tas.gov.au."
+    },
+    {
+      "id": "au-t2-tas-2026",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2026-07-11",
+      "rangeEnd": "2026-07-26",
+      "type": "school",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Tasmania school holidays between Term 2 and Term 3, from the term dates on decyp.tas.gov.au."
+    },
+    {
+      "id": "au-t3-tas-2026",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2026-10-03",
+      "rangeEnd": "2026-10-18",
+      "type": "school",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Tasmania school holidays between Term 3 and Term 4, from the term dates on decyp.tas.gov.au."
+    },
+    {
+      "id": "au-t4-tas-2026",
+      "name": "School Holidays — Summer Break",
+      "date": "2026-12-19",
+      "rangeEnd": "2026-12-31",
+      "type": "school",
+      "stateIds": [
+        "tas"
+      ],
+      "description": "Tasmania summer school holidays after Term 4, from the term dates on decyp.tas.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t1-vic-2026",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2026-04-03",
+      "rangeEnd": "2026-04-19",
+      "type": "school",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "Victoria school holidays between Term 1 and Term 2, from the term dates on vic.gov.au."
+    },
+    {
+      "id": "au-t2-vic-2026",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2026-06-27",
+      "rangeEnd": "2026-07-12",
+      "type": "school",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "Victoria school holidays between Term 2 and Term 3, from the term dates on vic.gov.au."
+    },
+    {
+      "id": "au-t3-vic-2026",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2026-09-19",
+      "rangeEnd": "2026-10-04",
+      "type": "school",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "Victoria school holidays between Term 3 and Term 4, from the term dates on vic.gov.au."
+    },
+    {
+      "id": "au-t4-vic-2026",
+      "name": "School Holidays — Summer Break",
+      "date": "2026-12-19",
+      "rangeEnd": "2026-12-31",
+      "type": "school",
+      "stateIds": [
+        "vic"
+      ],
+      "description": "Victoria summer school holidays after Term 4, from the term dates on vic.gov.au. Continues into the next year."
+    },
+    {
+      "id": "au-t1-wa-2026",
+      "name": "School Holidays — Term 1 Break",
+      "date": "2026-04-03",
+      "rangeEnd": "2026-04-19",
+      "type": "school",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "WA school holidays between Term 1 and Term 2, from the term dates on education.wa.edu.au."
+    },
+    {
+      "id": "au-t2-wa-2026",
+      "name": "School Holidays — Term 2 Break",
+      "date": "2026-07-04",
+      "rangeEnd": "2026-07-19",
+      "type": "school",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "WA school holidays between Term 2 and Term 3, from the term dates on education.wa.edu.au."
+    },
+    {
+      "id": "au-t3-wa-2026",
+      "name": "School Holidays — Term 3 Break",
+      "date": "2026-09-26",
+      "rangeEnd": "2026-10-11",
+      "type": "school",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "WA school holidays between Term 3 and Term 4, from the term dates on education.wa.edu.au."
+    },
+    {
+      "id": "au-t4-wa-2026",
+      "name": "School Holidays — Summer Break",
+      "date": "2026-12-18",
+      "rangeEnd": "2026-12-31",
+      "type": "school",
+      "stateIds": [
+        "wa"
+      ],
+      "description": "WA summer school holidays after Term 4, from the term dates on education.wa.edu.au. Continues into the next year."
+    }
+  ]
+}

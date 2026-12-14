@@ -31,16 +31,55 @@ npm run preview    # preview the production build
 
 ## How the calendar data works
 
-Holiday data in the app is **not fetched at runtime**. It is computed by hardcoded rules in the service files and loaded when the page opens. No external requests are made by the calendar itself.
+The page reads `data/holidays/{country}-{year}.json` when that file exists. A year with no file uses the formula services and the footer says "estimated from holiday rules". The page itself never calls a holiday website.
+
+The **Update holiday data** workflow runs on the 1st of every month (09:00 UTC) and on demand. For each country and year (this year and next) it:
+
+1. Pulls the official pages: [employment.govt.nz](https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates) for NZ public and anniversary days; [education.govt.nz](https://www.education.govt.nz/school-terms-and-holidays-dates) for NZ school holidays; [fairwork.gov.au](https://www.fairwork.gov.au/employment-conditions/public-holidays), with [australia.com](https://www.australia.com/en-nz/facts-and-planning/when-to-go/australian-public-holidays.html) as fallback, for AU public holidays.
+2. Pulls AU school terms from each state's education page (see below). Fills gaps from the formulas and **red-flags** them (🚩). AU state days the page does not list (NSW Bank Holiday, AFL Grand Final Friday, Royal Adelaide Show, part-day holidays) and state lists the page does not give (australia.com's Easter Saturday) come from the formulas. If the NZ school page fails, official rows already in the file are kept; only without them do the formulas fill in.
+3. Runs the guard. A failed page, a list under 80 percent of the current list, or a missing known holiday name leaves the file unchanged.
+4. Writes `checkedAt` on every accepted pull, even when no date changed. `pulledAt` changes only when a date changes.
+5. Commits the changed files to `main` and **deploys the site in the same run**. A push made by the workflow token does not start `deploy.yml` by itself.
+
+The website footer shows the last-checked time, the source, and whether school dates are estimated. The dot turns amber when the last check is more than 45 days old.
+
+### Run an update manually
+
+| Where | How |
+|---|---|
+| GitHub (easiest) | [Actions → Update holiday data → Run workflow](https://github.com/Ellen528/HolidayNZ/actions/workflows/update-holidays.yml). Choose a country, a year (`auto`, `2027` or `2026,2027`) and optionally a dry run. The site's footer link "Refresh data (maintainers)" opens this page. |
+| Terminal, on GitHub | `npm run update:remote` (needs the `gh` CLI) |
+| Terminal, local | `npm run update:holidays`, `npm run update:holidays:dry`, or `npx tsx scripts/update-holidays.ts --country au --year 2027` |
+
+Each run reports one line per country-year:
+
+| Status | Meaning |
+|---|---|
+| `wrote` | Dates changed; file updated |
+| `checked` | No date changed; `checkedAt` refreshed |
+| `waiting` | Next year not published yet (not a failure) |
+| `skipped` | Source or guard failed; file unchanged. The job fails, and a scheduled run opens one `data-accuracy` issue |
+
+### Red flags
+
+A row is a red flag when its date (`estimated`) or its state list (`statesEstimated`) comes from the app's rules instead of an official page. The calendar shows 🚩 on the pill and the detail panel explains why. Every update run ends with a red-flag list, which also appears in the Actions summary. Print it any time with:
+
+```bash
+npm run audit:holidays
+```
+
+At the latest run (14 Dec 2026), NZ 2026 and NZ 2027 had no red flags. AU had 41: school terms for NT (2026, 2027), QLD (2026) and ACT (2027), plus NSW Bank Holiday, Royal Adelaide Show, AFL Grand Final Friday, part-day Christmas Eve/New Year's Eve, the 2026 TAS and NT show days, Melbourne Cup Day (TAS), and the state lists for Easter Saturday, Easter Sunday and Boxing Day 2027.
+
+Run the unit tests with `npm test`.
 
 | What | File | How |
 |---|---|---|
-| NZ public holidays | `services/holidayService.ts` | Algorithmic rules (Easter, mondayisation, regional anniversaries) |
-| AU public holidays | `services/australiaHolidayService.ts` | Algorithmic rules per state + hardcoded exact dates for 2026 |
-| NZ school terms | `services/holidayService.ts` | 2026 exact dates hardcoded |
-| AU school terms | `services/australiaHolidayService.ts` | 2026 exact dates hardcoded |
-
----
+| Data files | `data/holidays/*.json` | Written by `scripts/update-holidays.ts` |
+| Parsers | `scripts/pull/nzPublic.ts`, `scripts/pull/nzSchool.ts`, `scripts/pull/auPublic.ts`, `scripts/pull/auSchool.ts` | One per source (AU school: one parser for all 8 states) |
+| Red-flag audit | `scripts/pull/audit.ts`, `scripts/audit-holidays.ts` | Lists rows from rules |
+| Merge rules | `scripts/pull/compose.ts` | Pulled rows + estimated school and state rows |
+| NZ fallback | `services/holidayService.ts` | Algorithmic rules (Easter, mondayisation, regional anniversaries) |
+| AU fallback | `services/australiaHolidayService.ts` | Algorithmic rules per state + exact 2026 dates |
 
 ## Data sources
 
@@ -48,8 +87,8 @@ Holiday data in the app is **not fetched at runtime**. It is computed by hardcod
 
 | Data | Source |
 |---|---|
-| Public holidays | [govt.nz — Public holidays and Anniversary Days](https://www.govt.nz/browse/work/public-holidays-and-anniversary-days/public-holidays-and-anniversary-days-in-new-zealand/) |
-| School terms | [education.govt.nz — School terms and holidays](https://www.education.govt.nz/school/running-a-school/school-operations/school-terms-and-holidays/) |
+| Public holidays | [employment.govt.nz — Public holidays and anniversary dates](https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates) (MBIE). govt.nz blocks automated requests. |
+| School terms | [education.govt.nz — School terms and holiday dates](https://www.education.govt.nz/school-terms-and-holidays-dates) (pulled automatically; lists this year and the next two) |
 
 ### Australia — public holidays
 
@@ -62,8 +101,22 @@ The app's holiday rules were authored and verified against these sources:
 
 ### Australia — school terms (official state sources)
 
-| State | URL |
-|---|---|
+Each page is pulled automatically (`scripts/pull/auSchool.ts`). Breaks run from the day after a term ends to the day before the next term starts; summer runs to 31 December.
+
+| State | URL | Status (14 Dec 2026) |
+|---|---|---|
+| ACT | https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving, then the [ACT open-data feed](https://www.data.act.gov.au/resource/4kcq-44ad.json) | Page blocks scripts (403). Open data covers 2026; its 2027 list lacks "Term 1 Ends", so ACT 2027 is 🚩 |
+| NSW | https://education.nsw.gov.au/schooling/calendars/{year} | ✅ |
+| NT  | https://nt.gov.au/learning/primary-and-secondary-students/school-term-dates-in-nt | Blocks scripts (403): 🚩 |
+| QLD | https://education.qld.gov.au/about-us/calendar/term-dates and /future-dates | ✅ 2027+; 2026 no longer published: 🚩 |
+| SA  | https://www.education.sa.gov.au/parents-and-families/term-dates-south-australian-state-schools | ✅ |
+| TAS | https://www.decyp.tas.gov.au/learning/term-dates/ | ✅ |
+| VIC | https://www.vic.gov.au/school-term-dates-and-holidays-victoria | ✅ |
+| WA  | https://www.education.wa.edu.au/future-term-dates | ✅ |
+
+A failed state falls back on its own: official rows from an earlier run first, the rules last (🚩). The file's `sections.school.status` is `partial` when some states are from rules.
+
+---|---|
 | ACT | https://www.education.act.gov.au/public-school-life/when-to-attend/school-terms-and-holidays |
 | NSW | https://education.nsw.gov.au/teaching-and-learning/curriculum/school-terms |
 | NT  | https://education.nt.gov.au/schools/school-operations/school-terms |
@@ -77,7 +130,7 @@ The app's holiday rules were authored and verified against these sources:
 
 ## Automated holiday verification
 
-A GitHub Actions workflow runs **quarterly** (1 Jan, 1 Apr, 1 Jul, 1 Oct) to compare the app's computed public holidays against an external source and flag any drift.
+`npm run verify:au` compares the app's computed AU public holidays against an external source and flags any drift. It is a local tool; the scheduled job is the update workflow above.
 
 ### Source priority
 
@@ -107,8 +160,7 @@ Comparison source    : australia.com (Tourism Australia) [fairwork.gov.au was un
    - ❌ **Missing from app** — comparison source has it, app does not → update the service file
    - ⚠️ **App-only** — app has it, comparison source does not → may be a sub-state holiday not listed by that source
    - 🔍 **Manual check** — city/show-day holidays whose dates are set annually by local bodies (AFL Grand Final, NT show days, TAS show days, etc.)
-4. **Opens a GitHub issue automatically** if any standard public holidays are missing (scheduled runs only)
-5. Exits with code `1` in CI if mismatches are found
+4. Exits with code `1` if mismatches are found
 
 ### Run manually
 
@@ -128,19 +180,19 @@ The verification script prints the official education department URL for each st
 
 ### Workflow file
 
-`.github/workflows/verify-holidays.yml` — triggers on schedule and `workflow_dispatch`. On failure during a scheduled run, it creates a GitHub issue labelled `data-accuracy`.
+`.github/workflows/update-holidays.yml` pulls holiday pages, commits changed data files, and deploys the site. See "How the calendar data works" above. `npm run verify:au` remains a local comparison.
 
 ---
 
 ## Deployment
 
-Deployed automatically to GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`. The workflow runs `npm ci → npm run build → uploads dist/`. No manual steps required.
+Deployed to GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`, at the end of each update run that commits data, and from a manual run. The workflow runs `npm ci → npm run build → uploads dist/`. No manual steps required.
 
 ---
 
 ## Adding a new year
 
-1. Update hardcoded school term dates in `services/australiaHolidayService.ts` (the `AU_SCHOOL_2026` block) and `services/holidayService.ts` (NZ school terms) using the official state education department URLs above
+1. Update hardcoded school term dates in `services/australiaHolidayService.ts` (the `AU_SCHOOL_2026` block) and `NZ_SCHOOL_BREAKS` in `services/holidayService.ts` (NZ school breaks: from the day after a term ends to the day before the next starts; summer starts the Saturday after Term 4's "no later than" Friday) using the official state education department URLs above
 2. Check event-specific holidays (AFL Grand Final Friday, NT Show Days, TAS show days) against their annual sources — the verification script lists them
 3. Run `npm run verify:au <year>` locally and resolve any ❌ mismatches
 4. Run `npm run build` and push
